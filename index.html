@@ -1,1 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>مصاريف الشامي</title>
+    <!-- أيقونة التطبيق المدمجة (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238ec63f'/%3E%3Cstop offset='100%25' stop-color='%234b8f12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Crect x='96' y='140' width='320' height='232' rx='36' fill='%23111111'/%3E%3Crect x='310' y='216' width='126' height='80' rx='18' fill='%23f3b026'/%3E%3Ccircle cx='348' cy='256' r='14' fill='%23111111'/%3E%3Ctext x='205' y='282' font-family='Arial, sans-serif' font-size='95' font-weight='bold' fill='%238ec63f' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238ec63f'/%3E%3Cstop offset='100%25' stop-color='%234b8f12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Crect x='96' y='140' width='320' height='232' rx='36' fill='%23111111'/%3E%3Crect x='310' y='216' width='126' height='80' rx='18' fill='%23f3b026'/%3E%3Ccircle cx='348' cy='256' r='14' fill='%23111111'/%3E%3Ctext x='205' y='282' font-family='Arial, sans-serif' font-size='95' font-weight='bold' fill='%238ec63f' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-main: #f2f2f2;
+            --row-top: #ffffff;
+            --row-bottom: #e2e2e2;
+            --text-dark: #111111;
+            --black-bar: #000000;
+            --orange-grad: linear-gradient(180deg, #f3b026 0%, #c86911 100%);
+            --blue-grad: linear-gradient(180deg, #2ab1ce 0%, #10608a 100%);
+            --green-grad: linear-gradient(180deg, #8ec63f 0%, #569e18 100%);
+            --green-btn: linear-gradient(180deg, #84c225 0%, #4b8f12 100%);
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        input, select, textarea {
+            user-select: text;
+        }
+
+        body {
+            background-color: var(--black-bar);
+            color: var(--text-dark);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* شريط التنقل العلوي بين الشاشات + زر القائمة الجانبية */
+        .top-tabs {
+            display: flex;
+            align-items: center;
+            background: #141414;
+            border-bottom: 1px solid #333;
+        }
+
+        .menu-trigger {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-left: 1px solid #2c2c2c;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 11px 4px;
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: #262626;
+            border-bottom: 3px solid #8ec63f;
+        }
+
+        /* القائمة الجانبية المنزلقة (Drawer) */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 200;
+        }
+
+        .drawer-overlay.show {
+            display: block;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 270px;
+            height: 100%;
+            background: #181818;
+            color: #fff;
+            z-index: 201;
+            transition: right 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.7);
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            background: linear-gradient(180deg, #2c2c2c 0%, #111 100%);
+            padding: 22px 16px;
+            border-bottom: 2px solid #8ec63f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--green-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+
+        .drawer-header-text h3 {
+            font-size: 18px;
+            color: #8ec63f;
+            margin-bottom: 3px;
+        }
+
+        .drawer-header-text p {
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        .drawer-list {
+            flex: 1;
+            padding: 8px 0;
+            overflow-y: auto;
+        }
+
+        .drawer-item {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #eee;
+            padding: 14px 18px;
+            text-align: right;
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #262626;
+            cursor: pointer;
+        }
+
+        .drawer-item:active {
+            background: #2a2a2a;
+        }
+
+        .drawer-footer {
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            border-top: 1px solid #262626;
+        }
+
+        /* شاشة القفل بكلمة المرور */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            background: #111;
+            color: #fff;
+            z-index: 500;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lock-screen.show {
+            display: flex;
+        }
+
+        .lock-box {
+            width: 100%;
+            max-width: 320px;
+            background: #1e1e1e;
+            padding: 24px 20px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #333;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+        }
+
+        .lock-box h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #8ec63f;
+        }
+
+        .lock-box p {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 18px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 4px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        /* منطقة الهيدر العلوي */
+        .header-wrapper {
+            background: var(--black-bar);
+            padding: 8px 10px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .screen-header {
+            flex: 1;
+            padding: 10px 15px;
+            text-align: center;
+            color: #fff;
+            font-size: 21px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+
+        .header-today { background: var(--green-grad); }
+        .header-month { background: var(--orange-grad); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+        .header-year  { background: var(--blue-grad); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; }
+
+        .sub-date {
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 2px;
+            opacity: 0.95;
+        }
+
+        /* زر الأمس / اليوم في الهيدر */
+        .yesterday-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .yesterday-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--green-btn);
+            color: #fff;
+            width: 34px;
+            height: 28px;
+            border-radius: 6px;
+            font-size: 18px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* حاوية المحتوى الرئيسي */
+        .main-container {
+            flex: 1;
+            display: flex;
+            background: var(--bg-main);
+            overflow: hidden;
+        }
+
+        /* الشريط الجانبي للأشهر في شاشة السنة */
+        .months-sidebar {
+            width: 58px;
+            background: var(--black-bar);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+        }
+
+        .month-num {
+            padding: 14px 0;
+            text-align: center;
+            color: #fff;
+            font-size: 21px;
+            font-weight: bold;
+            border-bottom: 1px solid #222;
+            cursor: pointer;
+        }
+
+        .month-num.active {
+            background: #1e7aa8;
+            color: #fff;
+        }
+
+        /* قائمة الفئات أو العمليات */
+        .list-area {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cat-row, .tx-row-styled {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: linear-gradient(180deg, var(--row-top) 0%, var(--row-bottom) 100%);
+            border-bottom: 1px solid #c5c5c5;
+            cursor: pointer;
+            min-height: 60px;
+        }
+
+        .cat-row:active, .tx-row-styled:active {
+            background: #d5d5d5;
+        }
+
+        .row-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .cat-icon {
+            font-size: 30px;
+            width: 38px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .row-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cat-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .cat-sub {
+            font-size: 12px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .row-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            direction: ltr;
+        }
+
+        .green-amount {
+            font-size: 19px;
+            font-weight: bold;
+            color: #2e7d32;
+            direction: ltr;
+        }
+
+        .action-icon-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            padding: 4px;
+            cursor: pointer;
+            opacity: 0.85;
+        }
+
+        .edit-icon-btn {
+            color: #10608a;
+        }
+
+        .del-icon-btn {
+            color: #c62828;
+        }
+
+        /* الفوتر السفلي الأسود للمجموع */
+        .footer-total {
+            background: var(--black-bar);
+            color: #fff;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #222;
+            min-height: 68px;
+        }
+
+        .add-inline-btn {
+            background: var(--green-btn);
+            color: #fff;
+            border: 1px solid #a4e048;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+        }
+
+        .total-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .total-label {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .total-val {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            direction: ltr;
+            margin-top: 2px;
+        }
+
+        /* شاشات داخلية كاملة (التفاصيل + التقارير والتحليل + إدارة التصنيفات) */
+        .full-overlay-view {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-main);
+            z-index: 95;
+            display: none;
+            flex-direction: column;
+        }
+
+        .full-overlay-view.show {
+            display: flex;
+        }
+
+        .details-top-bar {
+            background: var(--black-bar);
+            color: #fff;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* تنسيق شاشة التقارير والتحليل */
+        .report-filter-bar {
+            background: #222;
+            padding: 10px 14px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #333;
+        }
+
+        .report-filter-bar select {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            background: #fff;
+            color: #111;
+        }
+
+        .report-summary-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 12px;
+            background: #e9e9e9;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .stat-card-title {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .stat-card-value {
+            font-size: 19px;
+            font-weight: bold;
+            color: #10608a;
+        }
+
+        .report-bar-item {
+            background: #fff;
+            padding: 12px 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .report-bar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green-grad);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        /* شبكة اختيار الأيقونات للتصنيف الجديد */
+        .emoji-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+            max-height: 130px;
+            overflow-y: auto;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .emoji-opt {
+            font-size: 22px;
+            padding: 6px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .emoji-opt.selected {
+            border: 2px solid #569e18;
+            background: #e8f5e9;
+        }
+
+        /* النوافذ المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 13px;
+            background: var(--green-btn);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 11px;
+            background: #10608a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .danger-btn {
+            width: 100%;
+            padding: 11px;
+            background: #c62828;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 45px 20px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة القفل بكلمة المرور -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-box">
+            <h2>🔒 التطبيق محمي</h2>
+            <p>أدخل كلمة المرور لفتح سجل المصاريف</p>
+            <input type="password" id="unlockInput" class="lock-input" placeholder="••••" inputmode="numeric">
+            <button class="save-btn" onclick="checkPassword()">دخول</button>
+        </div>
+    </div>
+
+    <!-- القائمة الجانبية المنزلقة -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+    <aside id="sideDrawer" class="side-drawer">
+        <div class="drawer-header">
+            <div class="app-badge-icon">💰</div>
+            <div class="drawer-header-text">
+                <h3>مصاريف الشامي</h3>
+                <p>الإعدادات والتصنيفات والتقارير</p>
+            </div>
+        </div>
+        <div class="drawer-list">
+            <button class="drawer-item" onclick="toggleDrawer(false); openCategoriesManager();">
+                <span>➕</span>
+                <span>إضافة / إدارة التصنيفات</span>
+            </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); openReportsView();">
+                <span>📊</span>
+                <span>التحليل والتقارير المالية</span>
+            </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); openPasswordModal();">
+                <span>🔒</span>
+                <span id="passMenuLabel">تعيين كلمة مرور</span>
+            </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); exportBackup();">
+                <span>📤</span>
+                <span>تصدير نسخة احتياطية</span>
+            </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); triggerImport();">
+                <span>📥</span>
+                <span>استيراد نسخة احتياطية</span>
+            </button>
+        </div>
+        <div class="drawer-footer">
+            مصاريف الشامي • يعمل بدون إنترنت
+        </div>
+    </aside>
+    <input type="file" id="importFileInput" accept=".json,.txt" class="hidden" onchange="importBackup(event)">
+
+    <!-- أزرار التنقل العلوية + زر القائمة ☰ -->
+    <div class="top-tabs">
+        <button class="menu-trigger" onclick="toggleDrawer(true)" title="القائمة">☰</button>
+        <button class="tab-btn active" onclick="switchTab('today', this)">مصاريف اليوم</button>
+        <button class="tab-btn" onclick="switchTab('month', this)">الشهر الحالي</button>
+        <button class="tab-btn" onclick="switchTab('year', this)">مصاريف السنة</button>
+    </div>
+
+    <!-- الهيدر -->
+    <div class="header-wrapper">
+        <div id="headerBox" class="screen-header header-today">
+            <div id="headerTitle">مصاريف اليوم</div>
+            <div id="headerSub" class="sub-date"></div>
+        </div>
+        <button id="yesterdayBtn" class="yesterday-btn" onclick="toggleYesterday()">
+            <span id="yesterdayText">الأمس</span>
+            <span class="yesterday-arrow">⬅</span>
+        </button>
+    </div>
+
+    <!-- المحتوى -->
+    <div class="main-container">
+        <div id="listArea" class="list-area"></div>
+        <div id="monthsSidebar" class="months-sidebar hidden"></div>
+    </div>
+
+    <!-- الفوتر السفلي -->
+    <div class="footer-total">
+        <button id="addBtnFooter" class="add-inline-btn" onclick="openAddModal()">
+            <span>إضافة</span>
+            <span>+</span>
+        </button>
+
+        <div class="total-block">
+            <div class="total-label">
+                <span>المجموع</span>
+                <span>|</span>
+            </div>
+            <div id="totalDisplay" class="total-val">0.0</div>
+        </div>
+    </div>
+
+    <!-- الشاشة الداخلية لتفاصيل المصروف -->
+    <div id="detailsView" class="full-overlay-view">
+        <div class="details-top-bar">
+            <span id="detailsHeaderTitle" style="font-size:18px; font-weight:bold;">تفاصيل المصروف</span>
+            <button class="back-btn" onclick="closeView('detailsView')">رجوع ↩</button>
+        </div>
+        <div id="detailsListArea" class="list-area"></div>
+        <div class="footer-total">
+            <div class="total-block">
+                <div class="total-label">
+                    <span>المجموع</span>
+                    <span>|</span>
+                </div>
+                <div id="detailsTotalDisplay" class="total-val">0.0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة التحليل والتقارير -->
+    <div id="reportsView" class="full-overlay-view">
+        <div class="details-top-bar">
+            <span style="font-size:18px; font-weight:bold;">📊 التحليل والتقارير</span>
+            <button class="back-btn" onclick="closeView('reportsView')">رجوع ↩</button>
+        </div>
+        <div class="report-filter-bar">
+            <select id="reportScopeSelect" onchange="renderReports()">
+                <option value="month">تقرير الشهر الحالي</option>
+                <option value="year">تقرير السنة الكاملة</option>
+                <option value="all">جميع السجلات</option>
+            </select>
+        </div>
+        <div id="reportSummaryCards" class="report-summary-cards"></div>
+        <div id="reportListArea" class="list-area"></div>
+    </div>
+
+    <!-- نافذة إضافة / تعديل عملية -->
+    <div id="addModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="txModalTitle">إضافة مصروف جديد</span>
+                <button class="close-modal" onclick="closeModal('addModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editTxId" value="">
+                <div class="form-group">
+                    <label>فئة المصروف (تتبع لأي مصروف في الشهر):</label>
+                    <select id="txCategory"></select>
+                </div>
+                <div class="form-group">
+                    <label>اسم العملية / البيان:</label>
+                    <input type="text" id="txNote" placeholder="مثال: مصروف الاولاد، متطلبات للمنزل...">
+                </div>
+                <div class="form-group">
+                    <label>المبلغ:</label>
+                    <input type="number" id="txAmount" step="any" placeholder="0.0">
+                </div>
+                <div class="form-group" id="txDateGroup">
+                    <label>التاريخ:</label>
+                    <input type="date" id="txDate">
+                </div>
+                <button class="save-btn" onclick="saveTransaction()">حفظ العملية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة التصدير الاحتياطي البديلة (لضمان العمل في جميع المتصفحات وتطبيقات WebView) -->
+    <div id="exportModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>📤 تصدير النسخة الاحتياطية</span>
+                <button class="close-modal" onclick="closeModal('exportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:13px; color:#444; margin-bottom:10px;">
+                    إذا لم يبدأ التحميل التلقائي على هاتفك، يمكنك نسخ النص أدناه وحفظه في ملف أو ملاحظة، أو الضغط على زر تحميل الملف:
+                </p>
+                <button class="save-btn" style="margin-bottom:10px;" onclick="downloadBackupFileDirect()">⬇️ تحميل ملف النسخة (.json)</button>
+                <button class="secondary-btn" style="margin-top:0; margin-bottom:10px;" onclick="copyBackupText()">📋 نسخ نص النسخة الاحتياطية</button>
+                <textarea id="exportJsonBox" rows="7" readonly style="font-size:12px; direction:ltr; background:#f8f8f8;"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة / إدارة التصنيفات -->
+    <div id="categoriesModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>➕ إضافة تصنيف جديد</span>
+                <button class="close-modal" onclick="closeModal('categoriesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>اسم التصنيف الجديد:</label>
+                    <input type="text" id="newCatName" placeholder="مثال: مصاريف المدرسة، صدقات، صيانة...">
+                </div>
+                <div class="form-group">
+                    <label>اختر أيقونة التصنيف:</label>
+                    <div id="emojiPickerGrid" class="emoji-picker-grid"></div>
+                </div>
+                <button class="save-btn" onclick="addNewCategory()">إضافة التصنيف</button>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid #ddd;">
+                <label style="font-weight:bold; font-size:15px; display:block; margin-bottom:8px;">التصنيفات المضافة:</label>
+                <div id="customCatsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إدارة كلمة المرور -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>حماية التطبيق بكلمة مرور</span>
+                <button class="close-modal" onclick="closeModal('passwordModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>أدخل كلمة المرور الجديدة (أرقام أو حروف):</label>
+                    <input type="password" id="newPassInput" placeholder="أدخل كلمة المرور">
+                </div>
+                <button class="save-btn" onclick="savePassword()">حفظ كلمة المرور</button>
+                <button id="removePassBtn" class="danger-btn hidden" onclick="removePassword()">إلغاء كلمة المرور</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_CATEGORIES = [
+            { id: 'personal',  name: 'مصاريفي الشخصية', icon: '🤵', isDefault: true },
+            { id: 'food',      name: 'مصاريف المأكولات', icon: '🍴', isDefault: true },
+            { id: 'home',      name: 'مصاريف المنزل',    icon: '🏠', isDefault: true },
+            { id: 'car',       name: 'مصاريف السيارة',   icon: '🚘', isDefault: true },
+            { id: 'transport', name: 'مصاريف المواصلات', icon: '🚙', isDefault: true },
+            { id: 'kids',      name: 'مصاريف الأولاد',   icon: '👦', isDefault: true },
+            { id: 'health',    name: 'مصاريف صحية',      icon: '🌙', isDefault: true },
+            { id: 'bills',     name: 'مصاريف الفواتير',  icon: '🧾', isDefault: true },
+            { id: 'other',     name: 'مصاريف أخرى',      icon: '💵', isDefault: true }
+        ];
+
+        const EMOJI_CHOICES = ['📚','🏫','🕌','🎁','🛒','☕','🍔','⛽','🛠️','📱','💻','👕','✈️','💊','🏥','💡','💧','🔌','📦','💳','🤝','🌱','🧸','⚽'];
+
+        const STORAGE_KEY = 'alshami_expenses_v3';
+        const CATS_KEY    = 'alshami_custom_cats_v1';
+        const PASS_KEY    = 'alshami_expenses_pass';
+
+        let customCategories = JSON.parse(localStorage.getItem(CATS_KEY)) || [];
+        let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let currentTab = 'today';
+        let viewingYesterday = false;
+        let selectedEmoji = EMOJI_CHOICES[0];
+
+        // حفظ سياق شاشة التفاصيل المفتوحة لتحديثها مباشرة عند التعديل أو الحذف
+        let activeDetailsContext = null;
+
+        function getAllCategories() {
+            return [...DEFAULT_CATEGORIES, ...customCategories];
+        }
+
+        function getDateStr(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        const nowObj = new Date();
+        const currentYear = nowObj.getFullYear();
+        const currentMonth = nowObj.getMonth() + 1;
+        let selectedYearMonth = currentMonth;
+
+        function init() {
+            const savedPass = localStorage.getItem(PASS_KEY);
+            if (savedPass) {
+                document.getElementById('lockScreen').classList.add('show');
+                updatePassMenuUI();
+            }
+
+            refreshCategoryDropdown();
+
+            const sidebar = document.getElementById('monthsSidebar');
+            for (let m = 1; m <= 12; m++) {
+                const div = document.createElement('div');
+                div.className = 'month-num' + (m === selectedYearMonth ? ' active' : '');
+                div.textContent = String(m).padStart(2, '0');
+                div.onclick = () => {
+                    selectedYearMonth = m;
+                    document.querySelectorAll('.month-num').forEach(el => el.classList.remove('active'));
+                    div.classList.add('active');
+                    render();
+                };
+                sidebar.appendChild(div);
+            }
+
+            render();
+        }
+
+        function refreshCategoryDropdown() {
+            const catSelect = document.getElementById('txCategory');
+            catSelect.innerHTML = '';
+            getAllCategories().forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.icon} ${c.name}`;
+                catSelect.appendChild(opt);
+            });
+        }
+
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('sideDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            if (open) {
+                drawer.classList.add('open');
+                overlay.classList.add('show');
+            } else {
+                drawer.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        }
+
+        /* إدارة التصنيفات المخصصة */
+        function openCategoriesManager() {
+            document.getElementById('newCatName').value = '';
+            selectedEmoji = EMOJI_CHOICES[0];
+
+            const grid = document.getElementById('emojiPickerGrid');
+            grid.innerHTML = '';
+            EMOJI_CHOICES.forEach((em, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'emoji-opt' + (idx === 0 ? ' selected' : '');
+                btn.textContent = em;
+                btn.onclick = () => {
+                    selectedEmoji = em;
+                    document.querySelectorAll('.emoji-opt').forEach(el => el.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+                grid.appendChild(btn);
+            });
+
+            renderCustomCatsList();
+            document.getElementById('categoriesModal').classList.add('show');
+        }
+
+        function renderCustomCatsList() {
+            const list = document.getElementById('customCatsList');
+            list.innerHTML = '';
+            if (customCategories.length === 0) {
+                list.innerHTML = '<p style="color:#777; font-size:13px; text-align:center;">لم تقم بإضافة تصنيفات مخصصة بعد.</p>';
+                return;
+            }
+            customCategories.forEach(cat => {
+                const item = document.createElement('div');
+                item.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#f2f2f2; border-radius:6px; margin-bottom:6px;';
+                item.innerHTML = `
+                    <span style="font-weight:bold; font-size:15px;">${cat.icon} ${cat.name}</span>
+                    <button onclick="deleteCustomCategory('${cat.id}')" style="background:#c62828; color:#fff; border:none; border-radius:5px; padding:4px 8px; font-size:12px; cursor:pointer;">حذف</button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addNewCategory() {
+            const name = document.getElementById('newCatName').value.trim();
+            if (!name) {
+                alert('يرجى كتابة اسم التصنيف');
+                return;
+            }
+            const newCat = {
+                id: 'cat_' + Date.now(),
+                name: name,
+                icon: selectedEmoji,
+                isDefault: false
+            };
+            customCategories.push(newCat);
+            localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
+            document.getElementById('newCatName').value = '';
+            refreshCategoryDropdown();
+            renderCustomCatsList();
+            render();
+            alert('تم إضافة التصنيف بنجاح وسيظهر في جميع الشاشات!');
+        }
+
+        function deleteCustomCategory(id) {
+            if (confirm('هل تريد حذف هذا التصنيف؟ (لن تحذف العمليات المسجلة سابقاً وستظهر تحت مصاريف أخرى)')) {
+                customCategories = customCategories.filter(c => c.id !== id);
+                localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
+                refreshCategoryDropdown();
+                renderCustomCatsList();
+                render();
+            }
+        }
+
+        /* شاشة التحليل والتقارير */
+        function openReportsView() {
+            document.getElementById('reportsView').classList.add('show');
+            renderReports();
+        }
+
+        function renderReports() {
+            const scope = document.getElementById('reportScopeSelect').value;
+            const cardsEl = document.getElementById('reportSummaryCards');
+            const listEl = document.getElementById('reportListArea');
+
+            let filteredTxs = [];
+            if (scope === 'month') {
+                const prefix = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
+                filteredTxs = transactions.filter(t => t.date.startsWith(prefix));
+            } else if (scope === 'year') {
+                const prefix = `${currentYear}-`;
+                filteredTxs = transactions.filter(t => t.date.startsWith(prefix));
+            } else {
+                filteredTxs = [...transactions];
+            }
+
+            const totalSpent = filteredTxs.reduce((acc, t) => acc + parseFloat(t.amount), 0);
+            const allCats = getAllCategories();
+
+            const catStats = allCats.map(cat => {
+                const sum = filteredTxs
+                    .filter(t => t.category === cat.id)
+                    .reduce((acc, t) => acc + parseFloat(t.amount), 0);
+                return { ...cat, sum };
+            }).filter(c => c.sum > 0).sort((a, b) => b.sum - a.sum);
+
+            const topCat = catStats.length > 0 ? `${catStats[0].icon} ${catStats[0].name}` : 'لا يوجد';
+
+            cardsEl.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-card-title">إجمالي المصروفات</div>
+                    <div class="stat-card-value" style="color:#2e7d32;">${totalSpent.toFixed(1)}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">عدد العمليات</div>
+                    <div class="stat-card-value">${filteredTxs.length}</div>
+                </div>
+                <div class="stat-card" style="grid-column: span 2;">
+                    <div class="stat-card-title">الأكثر استهلاكاً للميزانية</div>
+                    <div class="stat-card-value" style="font-size:17px; color:#c86911;">${topCat}</div>
+                </div>
+            `;
+
+            listEl.innerHTML = '';
+            if (catStats.length === 0) {
+                listEl.innerHTML = '<div class="empty-msg">لا توجد بيانات مسجلة لعرض التحليل في هذه الفترة.</div>';
+                return;
+            }
+
+            catStats.forEach(item => {
+                const pct = totalSpent > 0 ? ((item.sum / totalSpent) * 100).toFixed(1) : 0;
+                const row = document.createElement('div');
+                row.className = 'report-bar-item';
+                row.innerHTML = `
+                    <div class="report-bar-top">
+                        <span>${item.icon} ${item.name}</span>
+                        <span style="direction:ltr; color:#222;">${item.sum.toFixed(1)} <small style="color:#569e18;">(${pct}%)</small></span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${pct}%;"></div>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        /* إدارة كلمة المرور */
+        function checkPassword() {
+            const input = document.getElementById('unlockInput').value;
+            const savedPass = localStorage.getItem(PASS_KEY);
+            if (input === savedPass) {
+                document.getElementById('lockScreen').classList.remove('show');
+                document.getElementById('unlockInput').value = '';
+            } else {
+                alert('كلمة المرور غير صحيحة!');
+            }
+        }
+
+        function openPasswordModal() {
+            document.getElementById('newPassInput').value = '';
+            updatePassMenuUI();
+            document.getElementById('passwordModal').classList.add('show');
+        }
+
+        function savePassword() {
+            const pass = document.getElementById('newPassInput').value.trim();
+            if (!pass) {
+                alert('يرجى إدخال كلمة مرور');
+                return;
+            }
+            localStorage.setItem(PASS_KEY, pass);
+            updatePassMenuUI();
+            closeModal('passwordModal');
+            alert('تم حفظ كلمة المرور بنجاح');
+        }
+
+        function removePassword() {
+            if (confirm('هل تريد إلغاء قفل التطبيق بكلمة مرور؟')) {
+                localStorage.removeItem(PASS_KEY);
+                updatePassMenuUI();
+                closeModal('passwordModal');
+                alert('تم إلغاء كلمة المرور');
+            }
+        }
+
+        function updatePassMenuUI() {
+            const hasPass = !!localStorage.getItem(PASS_KEY);
+            document.getElementById('passMenuLabel').textContent = hasPass ? 'تغيير / إلغاء كلمة المرور' : 'تعيين كلمة مرور';
+            const remBtn = document.getElementById('removePassBtn');
+            if (hasPass) remBtn.classList.remove('hidden');
+            else remBtn.classList.add('hidden');
+        }
+
+        /* إصلاح التصدير الاحتياطي ليعمل على المتصفح و WebView والملفات المحلية */
+        function getBackupString() {
+            const backupPayload = {
+                app: 'alshami_expenses',
+                version: 2,
+                exportedAt: getDateStr(0),
+                transactions: transactions,
+                customCategories: customCategories
+            };
+            return JSON.stringify(backupPayload, null, 2);
+        }
+
+        function exportBackup() {
+            const dataStr = getBackupString();
+            document.getElementById('exportJsonBox').value = dataStr;
+            downloadBackupFileDirect(false);
+            document.getElementById('exportModal').classList.add('show');
+        }
+
+        function downloadBackupFileDirect(showNotice = true) {
+            try {
+                const dataStr = getBackupString();
+                const fileName = `alshami_backup_${getDateStr(0)}.json`;
+                const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 400);
+                if (showNotice) {
+                    alert('تم طلب تحميل ملف النسخة الاحتياطية.');
+                }
+            } catch (e) {
+                if (showNotice) {
+                    alert('يمكنك استخدام زر (نسخ نص النسخة الاحتياطية) أدناه لحفظها.');
+                }
+            }
+        }
+
+        function copyBackupText() {
+            const box = document.getElementById('exportJsonBox');
+            box.select();
+            box.setSelectionRange(0, 999999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(box.value).then(() => {
+                    alert('تم نسخ نص النسخة الاحتياطية إلى الحافظة!');
+                }).catch(() => {
+                    document.execCommand('copy');
+                    alert('تم نسخ نص النسخة الاحتياطية!');
+                });
+            } else {
+                document.execCommand('copy');
+                alert('تم نسخ نص النسخة الاحتياطية!');
+            }
+        }
+
+        function triggerImport() {
+            document.getElementById('importFileInput').click();
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        if (confirm(`تم العثور على ${imported.length} عملية. هل تريد استيرادها؟`)) {
+                            transactions = imported;
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+                            render();
+                            alert('تم استيراد البيانات بنجاح!');
+                        }
+                    } else if (imported && Array.isArray(imported.transactions)) {
+                        if (confirm(`تم العثور على ${imported.transactions.length} عملية. هل تريد استعادة النسخة الاحتياطية؟`)) {
+                            transactions = imported.transactions;
+                            if (Array.isArray(imported.customCategories)) {
+                                customCategories = imported.customCategories;
+                                localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
+                                refreshCategoryDropdown();
+                            }
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+                            render();
+                            alert('تم استيراد البيانات والتصنيفات بنجاح!');
+                        }
+                    } else {
+                        alert('صيغة الملف غير صالحة.');
+                    }
+                } catch (err) {
+                    alert('حدث خطأ أثناء قراءة الملف.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function switchTab(tab, btn) {
+            currentTab = tab;
+            viewingYesterday = false;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function toggleYesterday() {
+            viewingYesterday = !viewingYesterday;
+            render();
+        }
+
+        function render() {
+            const headerBox = document.getElementById('headerBox');
+            const headerTitle = document.getElementById('headerTitle');
+            const headerSub = document.getElementById('headerSub');
+            const listArea = document.getElementById('listArea');
+            const sidebar = document.getElementById('monthsSidebar');
+            const totalDisplay = document.getElementById('totalDisplay');
+            const yesterdayBtn = document.getElementById('yesterdayBtn');
+            const yesterdayText = document.getElementById('yesterdayText');
+            const addBtnFooter = document.getElementById('addBtnFooter');
+
+            listArea.innerHTML = '';
+            let total = 0;
+            const allCats = getAllCategories();
+
+            if (currentTab === 'today') {
+                headerBox.className = 'screen-header header-today';
+                yesterdayBtn.classList.remove('hidden');
+                addBtnFooter.classList.remove('hidden');
+                sidebar.classList.add('hidden');
+
+                const targetDate = viewingYesterday ? getDateStr(-1) : getDateStr(0);
+                headerTitle.textContent = viewingYesterday ? 'مصاريف الأمس' : 'مصاريف اليوم';
+                headerSub.textContent = targetDate;
+                yesterdayText.textContent = viewingYesterday ? 'اليوم' : 'الأمس';
+
+                const dayTxs = transactions.filter(t => t.date === targetDate);
+
+                if (dayTxs.length === 0) {
+                    listArea.innerHTML = `<div class="empty-msg">لا توجد عمليات مسجلة في ${viewingYesterday ? 'الأمس' : 'هذا اليوم'}.<br>اضغط على زر (إضافة +) بالأسفل.</div>`;
+                } else {
+                    dayTxs.slice().reverse().forEach(tx => {
+                        const cat = allCats.find(c => c.id === tx.category) || DEFAULT_CATEGORIES[8];
+                        total += parseFloat(tx.amount);
+
+                        const row = document.createElement('div');
+                        row.className = 'tx-row-styled';
+                        row.innerHTML = `
+                            <div class="row-right">
+                                <span class="cat-icon">${cat.icon}</span>
+                                <div class="row-text">
+                                    <span class="cat-title">${tx.note ? tx.note : cat.name}</span>
+                                    <span class="cat-sub">${cat.name}</span>
+                                </div>
+                            </div>
+                            <div class="row-left">
+                                <span class="green-amount">${parseFloat(tx.amount).toFixed(1)}</span>
+                                <button class="action-icon-btn edit-icon-btn" onclick="openEditModal('${tx.id}')" title="تعديل">✏️</button>
+                                <button class="action-icon-btn del-icon-btn" onclick="deleteTx('${tx.id}')" title="حذف">🗑️</button>
+                            </div>
+                        `;
+                        listArea.appendChild(row);
+                    });
+                }
+
+            } else if (currentTab === 'month') {
+                headerBox.className = 'screen-header header-month';
+                headerTitle.textContent = 'مصاريف الشهر الحالي';
+                headerSub.textContent = `شهر ${String(currentMonth).padStart(2, '0')} / ${currentYear}`;
+                yesterdayBtn.classList.add('hidden');
+                addBtnFooter.classList.add('hidden');
+                sidebar.classList.add('hidden');
+
+                renderCategoriesSummary(currentYear, currentMonth, listArea, (sum) => total = sum);
+
+            } else if (currentTab === 'year') {
+                headerBox.className = 'screen-header header-year';
+                headerTitle.textContent = 'مصاريف السنة';
+                headerSub.textContent = `سنة ${currentYear} - شهر ${String(selectedYearMonth).padStart(2, '0')}`;
+                yesterdayBtn.classList.add('hidden');
+                addBtnFooter.classList.add('hidden');
+                sidebar.classList.remove('hidden');
+
+                renderCategoriesSummary(currentYear, selectedYearMonth, listArea, (sum) => total = sum);
+            }
+
+            totalDisplay.textContent = total.toFixed(1);
+        }
+
+        function renderCategoriesSummary(year, month, container, setTotalCallback) {
+            let grandTotal = 0;
+            const monthPrefix = `${year}-${String(month).padStart(2, '0')}`;
+            const monthTxs = transactions.filter(t => t.date.startsWith(monthPrefix));
+            const allCats = getAllCategories();
+
+            allCats.forEach(cat => {
+                const catTxs = monthTxs.filter(t => t.category === cat.id);
+                const catSum = catTxs.reduce((acc, item) => acc + parseFloat(item.amount), 0);
+                grandTotal += catSum;
+
+                const row = document.createElement('div');
+                row.className = 'cat-row';
+                row.onclick = () => openDetailsView(cat.id, monthPrefix);
+                row.innerHTML = `
+                    <div class="row-right">
+                        <span class="cat-icon">${cat.icon}</span>
+                        <span class="cat-title">${cat.name}</span>
+                    </div>
+                    <span class="cat-amount">${catSum.toFixed(1)}</span>
+                `;
+                container.appendChild(row);
+            });
+
+            setTotalCallback(grandTotal);
+        }
+
+        function openDetailsView(catId, monthPrefix) {
+            activeDetailsContext = { catId, monthPrefix };
+            const allCats = getAllCategories();
+            const cat = allCats.find(c => c.id === catId) || DEFAULT_CATEGORIES[8];
+            const catTxs = transactions.filter(t => t.category === catId && t.date.startsWith(monthPrefix));
+
+            const view = document.getElementById('detailsView');
+            const titleEl = document.getElementById('detailsHeaderTitle');
+            const listEl = document.getElementById('detailsListArea');
+            const totalEl = document.getElementById('detailsTotalDisplay');
+
+            titleEl.textContent = `${cat.icon} ${cat.name} (${monthPrefix})`;
+            listEl.innerHTML = '';
+            let catTotal = 0;
+
+            if (catTxs.length === 0) {
+                listEl.innerHTML = '<div class="empty-msg">لا توجد عمليات مسجلة داخل هذا المصروف خلال الشهر.</div>';
+            } else {
+                catTxs.slice().reverse().forEach(tx => {
+                    catTotal += parseFloat(tx.amount);
+                    const row = document.createElement('div');
+                    row.className = 'tx-row-styled';
+                    row.innerHTML = `
+                        <div class="row-right">
+                            <span class="cat-icon">${cat.icon}</span>
+                            <div class="row-text">
+                                <span class="cat-title">${tx.note ? tx.note : cat.name}</span>
+                                <span class="cat-sub">التاريخ: ${tx.date}</span>
+                            </div>
+                        </div>
+                        <div class="row-left">
+                            <span class="green-amount">${parseFloat(tx.amount).toFixed(1)}</span>
+                            <button class="action-icon-btn edit-icon-btn" onclick="openEditModal('${tx.id}')" title="تعديل">✏️</button>
+                            <button class="action-icon-btn del-icon-btn" onclick="deleteTx('${tx.id}')" title="حذف">🗑️</button>
+                        </div>
+                    `;
+                    listEl.appendChild(row);
+                });
+            }
+
+            totalEl.textContent = catTotal.toFixed(1);
+            view.classList.add('show');
+        }
+
+        function refreshActiveDetailsIfOpen() {
+            if (activeDetailsContext && document.getElementById('detailsView').classList.contains('show')) {
+                openDetailsView(activeDetailsContext.catId, activeDetailsContext.monthPrefix);
+            }
+        }
+
+        function closeView(id) {
+            document.getElementById(id).classList.remove('show');
+            if (id === 'detailsView') {
+                activeDetailsContext = null;
+            }
+        }
+
+        function openAddModal() {
+            refreshCategoryDropdown();
+            document.getElementById('txModalTitle').textContent = 'إضافة مصروف جديد';
+            document.getElementById('editTxId').value = '';
+            document.getElementById('txAmount').value = '';
+            document.getElementById('txNote').value = '';
+            document.getElementById('txDate').value = viewingYesterday ? getDateStr(-1) : getDateStr(0);
+            document.getElementById('addModal').classList.add('show');
+            setTimeout(() => document.getElementById('txNote').focus(), 100);
+        }
+
+        function openEditModal(txId) {
+            const tx = transactions.find(t => t.id === txId);
+            if (!tx) return;
+            refreshCategoryDropdown();
+            document.getElementById('txModalTitle').textContent = 'تعديل المصروف';
+            document.getElementById('editTxId').value = tx.id;
+            document.getElementById('txCategory').value = tx.category;
+            document.getElementById('txNote').value = tx.note || '';
+            document.getElementById('txAmount').value = tx.amount;
+            document.getElementById('txDate').value = tx.date;
+            document.getElementById('addModal').classList.add('show');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+
+        function saveTransaction() {
+            const editId = document.getElementById('editTxId').value;
+            const category = document.getElementById('txCategory').value;
+            const amount = parseFloat(document.getElementById('txAmount').value);
+            const note = document.getElementById('txNote').value.trim();
+            const chosenDate = document.getElementById('txDate').value || (viewingYesterday ? getDateStr(-1) : getDateStr(0));
+
+            if (!amount || amount <= 0) {
+                alert('يرجى إدخال مبلغ صحيح');
+                return;
+            }
+
+            if (editId) {
+                const idx = transactions.findIndex(t => t.id === editId);
+                if (idx !== -1) {
+                    transactions[idx] = {
+                        ...transactions[idx],
+                        category: category,
+                        amount: amount,
+                        note: note,
+                        date: chosenDate
+                    };
+                }
+            } else {
+                const newTx = {
+                    id: Date.now().toString(),
+                    category: category,
+                    amount: amount,
+                    note: note,
+                    date: chosenDate
+                };
+                transactions.push(newTx);
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+            closeModal('addModal');
+            render();
+            refreshActiveDetailsIfOpen();
+        }
+
+        function deleteTx(id) {
+            if (confirm('هل تريد حذف هذه العملية؟')) {
+                transactions = transactions.filter(t => t.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+                render();
+                refreshActiveDetailsIfOpen();
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

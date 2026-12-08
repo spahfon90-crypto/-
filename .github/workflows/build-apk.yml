@@ -1,1 +1,79 @@
+name: APK
 
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build Android APK
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "AlShami Masarefi" "com.alshami.masarefi" --web-dir=www
+          npx cap add android
+          npx cap copy android
+          python3 - << 'EOF'
+          import os, re
+          from PIL import Image, ImageDraw
+
+          strings_path = "android/app/src/main/res/values/strings.xml"
+          if os.path.exists(strings_path):
+              with open(strings_path, "r", encoding="utf-8") as f:
+                  txt = f.read()
+              new_tag = '<string name="app_name">الشامي – مصاريفي</string>'
+              if '<string name="app_name">' in txt:
+                  txt = re.sub(r'<string name="app_name">.*?</string>', new_tag, txt)
+              else:
+                  txt = txt.replace("</resources>", f"    {new_tag}\n</resources>")
+              with open(strings_path, "w", encoding="utf-8") as f:
+                  f.write(txt)
+
+          img = Image.new("RGBA", (1024, 1024), (101, 0, 68, 255))
+          draw = ImageDraw.Draw(img)
+          draw.ellipse([215, 115, 435, 335], fill=(21, 148, 71, 255), outline=(255, 255, 255, 255), width=16)
+          draw.rounded_rectangle([160, 320, 864, 845], radius=110, fill=(255, 255, 255, 255))
+          draw.rectangle([160, 445, 864, 485], fill=(101, 0, 68, 90))
+          draw.rounded_rectangle([610, 520, 820, 690], radius=55, fill=(21, 148, 71, 255))
+          draw.ellipse([685, 575, 745, 635], fill=(255, 255, 255, 255))
+
+          for folder, px in {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }.items():
+              d = f"android/app/src/main/res/{folder}"
+              os.makedirs(d, exist_ok=True)
+              r = img.resize((px, px), Image.Resampling.LANCZOS)
+              for fn in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                  r.save(os.path.join(d, fn), "PNG")
+          EOF
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alshami-masarefi-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

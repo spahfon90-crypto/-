@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#650044">
+<meta name="apple-mobile-web-app-title" content="الشامي – مصاريفي">
 <title>الشامي – مصاريفي</title>
+<link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23650044'/%3E%3Crect x='22' y='36' width='84' height='62' rx='14' fill='%23ffffff'/%3E%3Cpath d='M22 52h84' stroke='%23650044' stroke-width='5'/%3E%3Ccircle cx='86' cy='68' r='11' fill='%23159447'/%3E%3Ccircle cx='42' cy='26' r='11' fill='%2327ae60'/%3E%3C/svg%3E">
 <style>
 :root{--purple:#650044;--green:#159447;--bg:#f5f3f6;--ink:#24202a;--muted:#77717c;--line:#e8e2e9;--card:#fff;--red:#c62828}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:var(--purple);color:#fff;padding:18px 16px 22px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:var(--purple);color:white;padding:16px 16px 20px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0002}
 .top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font-size:21px;margin:0 0 5px}
-.sub{font-size:12px;opacity:.85}
-button,select,input,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:bold}
-.menu{background:#ffffff24;color:#fff;font-size:20px;padding:7px 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.app-badge{width:48px;height:48px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px #0003}
+h1{font-size:20px;margin:0 0 4px}.sub{font-size:12px;opacity:.85}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:bold}
+.menu{background:#ffffff24;color:white;font-size:20px;padding:7px 12px}
 main{max-width:900px;margin:18px auto;padding:0 13px 40px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #26132908}
 label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px}
@@ -22,482 +24,121 @@ select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 input:focus,select:focus,textarea:focus{border-color:var(--purple)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#f8f3f7;border-radius:13px;padding:14px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--green)}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--green)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.primary{background:var(--green);color:#fff}
-.secondary{background:#eee8ef;color:var(--purple)}
-.danger{background:#ffebee;color:var(--red)}
-.list{display:grid;gap:9px;margin-top:12px}
-.expense{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;cursor:pointer}
-.expense:active{background:#faf7fa}
-.expname{font-weight:bold}
-.date{font-size:12px;color:var(--muted);margin-top:5px}
-.amount{font-weight:bold;color:var(--green);white-space:nowrap}
-.details{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-.expense.open .details{display:block}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.actions button{flex:1;min-width:120px}
+.primary{background:var(--green);color:white}.secondary{background:#eee8ef;color:var(--purple)}.danger{background:#ffebee;color:var(--red)}
+.list{display:grid;gap:9px;margin-top:12px}.expense{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;cursor:pointer}
+.expense:active{background:#faf7fa}.expname{font-weight:bold}.date{font-size:12px;color:var(--muted);margin-top:5px}
+.amount{font-weight:bold;color:var(--green);white-space:nowrap}.details{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.expense.open .details{display:block}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}
 h2{font-size:17px;margin:0 0 13px;color:var(--purple)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.full{grid-column:1/-1}
-.hidden{display:none!important}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.7}
 .yearitem{padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;background:#fff}
-.drawer{position:fixed;inset:0;background:#0006;z-index:10;display:none}
-.drawer.show{display:block}
-.drawerbox{background:#fff;width:min(310px,85vw);height:100%;padding:20px 16px 30px;margin-right:auto}
+.drawer{position:fixed;inset:0;background:#0006;z-index:10;display:none}.drawer.show{display:block}
+.drawerbox{background:white;width:min(310px,85vw);height:100%;padding:20px 16px 30px;margin-right:auto}
 .drawerbox button{width:100%;text-align:right;margin:6px 0;background:#f5f1f5;color:var(--purple)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#28232b;color:#fff;padding:11px 16px;border-radius:10px;display:none;z-index:20;max-width:90vw;text-align:center}
 .empty{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:560px){
-  .formgrid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .top h1{font-size:18px}
-  .stat strong{font-size:20px}
-}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top h1{font-size:18px}.stat strong{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <div>
-      <h1>الشامي – مصاريفي</h1>
-      <div class="sub">إدارة المصروفات والسنوات المالية</div>
+    <div class="brand">
+      <div class="app-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38">
+          <circle cx="20" cy="13" r="6.5" fill="#159447"/>
+          <text x="20" y="16" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">$</text>
+          <rect x="10" y="20" width="44" height="34" rx="8" fill="#650044"/>
+          <path d="M10 29h44" stroke="#fff" stroke-width="2.5" opacity=".4"/>
+          <circle cx="43" cy="38" r="6" fill="#159447"/>
+          <circle cx="43" cy="38" r="2.2" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>الشامي – مصاريفي</h1>
+        <div class="sub">إدارة المصروفات والسنوات المالية</div>
+      </div>
     </div>
-    <button class="menu" onclick="toggleDrawer()" aria-label="القائمة">☰</button>
+    <button class="menu" onclick="toggleDrawer()">☰</button>
   </div>
 </header>
-
-<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer()">
-  <div class="drawerbox">
-    <div class="row">
-      <h2>القائمة الرئيسية</h2>
-      <button class="secondary" onclick="toggleDrawer()">✕</button>
-    </div>
-    <button onclick="showPage('home')">الرئيسية والمصروفات</button>
-    <button onclick="showPage('years')">إدارة السنوات</button>
-    <button onclick="showPage('backup')">النسخ الاحتياطي والتصدير</button>
-    <p class="muted">تُحفظ بياناتك محلياً على هذا الجهاز، ويمكنك تصديرها أو أخذ نسخة احتياطية في أي وقت.</p>
-  </div>
-</div>
-
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer()"><div class="drawerbox">
+ <div class="row"><h2>القائمة الرئيسية</h2><button class="secondary" onclick="toggleDrawer()">✕</button></div>
+ <button onclick="showPage('home')">الرئيسية والمصروفات</button>
+ <button onclick="showPage('years')">إدارة السنوات</button>
+ <button onclick="showPage('backup')">النسخ الاحتياطي والتصدير</button>
+ <p class="muted">تُحفظ بيانات هذه المعاينة على هذا المتصفح في الجهاز.</p>
+</div></div>
 <main>
-  <section id="home">
-    <div class="panel">
-      <div class="row">
-        <label for="yearSelect" style="margin:0">السنة المالية المختارة</label>
-        <button class="secondary" onclick="showPage('years')">إدارة السنوات</button>
-      </div>
-      <div style="margin-top:8px">
-        <select id="yearSelect" onchange="changeYear()"></select>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <small>إجمالي المصروفات</small>
-        <strong id="total">0</strong>
-        <small>ريال</small>
-      </div>
-      <div class="stat">
-        <small>عدد المصروفات</small>
-        <strong id="count">0</strong>
-        <small>عملية مسجلة</small>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-top:14px">
-      <div class="row">
-        <h2 style="margin:0">سجل المصروفات</h2>
-        <button class="primary" onclick="openEditor()">＋ إضافة مصروف</button>
-      </div>
-      <div id="expenseList" class="list"></div>
-    </div>
-  </section>
-
-  <section id="editor" class="hidden">
-    <div class="panel">
-      <h2 id="editorTitle">إضافة مصروف</h2>
-      <div class="formgrid">
-        <div class="full">
-          <label for="expenseName">اسم المصروف</label>
-          <input id="expenseName" placeholder="مثال: مشتريات المنزل">
-        </div>
-        <div>
-          <label for="expenseAmount">المبلغ (ريال)</label>
-          <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0">
-        </div>
-        <div>
-          <label for="expenseDate">التاريخ</label>
-          <input id="expenseDate" type="date">
-        </div>
-        <div class="full">
-          <label for="expenseNote">ملاحظات</label>
-          <textarea id="expenseNote" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="primary" onclick="saveExpense()">حفظ المصروف</button>
-        <button class="secondary" onclick="showPage('home')">إلغاء</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="years" class="hidden">
-    <div class="panel">
-      <h2>إدارة السنوات المالية</h2>
-      <p class="muted">كل سنة لها سجل مستقل. عند إنشاء سنة جديدة تبدأ بسجل مصروفات فارغ، وتبقى السنوات السابقة محفوظة.</p>
-      <div id="yearsList"></div>
-      <div style="margin-top:15px">
-        <label for="newYear">اسم السنة الجديدة (مثال: 2027-2028)</label>
-        <input id="newYear" placeholder="2027-2028">
-      </div>
-      <div class="actions">
-        <button class="primary" onclick="createYear()">＋ إنشاء سنة جديدة</button>
-        <button class="secondary" onclick="showPage('home')">عودة</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="backup" class="hidden">
-    <div class="panel">
-      <h2>النسخ الاحتياطي والتصدير</h2>
-      <p class="muted">احفظ نسخة JSON لجميع السنوات لاستعادتها لاحقاً، أو صدّر مصروفات السنة المختارة إلى ملف CSV يفتح في Excel.</p>
-      <div class="actions">
-        <button class="primary" onclick="exportExcel()">تصدير السنة إلى Excel</button>
-        <button class="secondary" onclick="exportBackup()">تنزيل نسخة احتياطية</button>
-      </div>
-      <div style="margin-top:18px">
-        <label for="backupFile">استعادة نسخة احتياطية JSON</label>
-        <input type="file" id="backupFile" accept=".json,application/json" onchange="importBackup(event)">
-      </div>
-      <div class="actions" style="margin-top:16px">
-        <button class="secondary" onclick="showPage('home')">عودة للرئيسية</button>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="toast" id="toast"></div>
-
+<section id="home">
+ <div class="panel">
+  <div class="row"><label for="yearSelect" style="margin:0">السنة المالية المختارة</label><button class="secondary" onclick="showPage('years')">إدارة السنوات</button></div>
+  <div style="margin-top:8px"><select id="yearSelect" onchange="changeYear()"></select></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>إجمالي المصروفات</small><strong id="total">0</strong><small>ريال</small></div>
+  <div class="stat"><small>عدد المصروفات</small><strong id="count">0</strong><small>عملية مسجلة</small></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <div class="row"><h2 style="margin:0">سجل المصروفات</h2><button class="primary" onclick="openEditor()">＋ إضافة مصروف</button></div>
+  <div id="expenseList" class="list"></div>
+ </div>
+</section>
+<section id="editor" class="hidden">
+ <div class="panel"><h2 id="editorTitle">إضافة مصروف</h2>
+  <div class="formgrid">
+   <div class="full"><label>اسم المصروف</label><input id="expenseName" placeholder="مثال: مشتريات المنزل"></div>
+   <div><label>المبلغ (ريال)</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0"></div>
+   <div><label>التاريخ</label><input id="expenseDate" type="date"></div>
+   <div class="full"><label>ملاحظات</label><textarea id="expenseNote" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveExpense()">حفظ المصروف</button><button class="secondary" onclick="showPage('home')">إلغاء</button></div>
+ </div>
+</section>
+<section id="years" class="hidden">
+ <div class="panel"><h2>إدارة السنوات المالية</h2><p class="muted">كل سنة لها سجل مستقل. عند إنشاء سنة جديدة تبدأ بسجل مصروفات فارغ، وتبقى السنوات السابقة محفوظة.</p>
+  <div id="yearsList"></div>
+  <div style="margin-top:15px"><label>اسم السنة الجديدة (مثال: 2027-2028)</label><input id="newYear" placeholder="2027-2028"></div>
+  <div class="actions"><button class="primary" onclick="createYear()">＋ إنشاء سنة جديدة</button><button class="secondary" onclick="showPage('home')">عودة</button></div>
+ </div>
+</section>
+<section id="backup" class="hidden">
+ <div class="panel"><h2>النسخ الاحتياطي والتصدير</h2>
+  <p class="muted">احفظ نسخة JSON لجميع السنوات لاستعادتها لاحقاً. ويمكن تصدير مصروفات السنة المختارة إلى ملف CSV يفتح في Excel.</p>
+  <div class="actions"><button class="primary" onclick="exportExcel()">تصدير السنة إلى Excel</button><button class="secondary" onclick="exportBackup()">تنزيل نسخة احتياطية</button></div>
+  <div style="margin-top:18px"><label>استعادة نسخة احتياطية JSON</label><input type="file" id="backupFile" accept=".json,application/json" onchange="importBackup(event)"></div>
+  <p class="muted">ملاحظة: هذه صفحة HTML تجريبية؛ التصدير ينزّل الملف من المتصفح. ربط الحفظ مباشرة بمدير ملفات Android داخل APK يحتاج تعديل جزء Android واختباره.</p>
+  <button class="secondary" onclick="showPage('home')">عودة للرئيسية</button>
+ </div>
+</section>
+</main><div class="toast" id="toast"></div>
 <script>
-const KEY = 'alshami_masarefi_v2';
-let data = loadData();
-let currentYear = data.currentYear;
-let editingId = null;
-
-function defaultData() {
-  return {
-    currentYear: '2026-2027',
-    years: {
-      '2026-2027': [
-        { id: 1, name: 'مشتريات المنزل', amount: 250, date: '2026-12-07', note: 'مشتريات يومية' },
-        { id: 2, name: 'مواصلات', amount: 80, date: '2026-12-06', note: 'تنقلات' },
-        { id: 3, name: 'مصروف المدرسة', amount: 150, date: '2026-12-05', note: 'احتياجات مدرسية' }
-      ],
-      '2025-2026': [],
-      '2024-2025': []
-    }
-  };
-}
-
-function loadData() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed.years === 'object' && Object.keys(parsed.years).length > 0) {
-        if (!parsed.currentYear || !parsed.years[parsed.currentYear]) {
-          parsed.currentYear = Object.keys(parsed.years)[0];
-        }
-        return parsed;
-      }
-    }
-  } catch (e) {}
-  return defaultData();
-}
-
-function persist() {
-  data.currentYear = currentYear;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  } catch (e) {
-    showToast('تعذر حفظ البيانات في ذاكرة الجهاز');
-  }
-}
-
-function records() {
-  if (!Array.isArray(data.years[currentYear])) {
-    data.years[currentYear] = [];
-  }
-  return data.years[currentYear];
-}
-
-function money(n) {
-  return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
-}
-
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => {
-    el.style.display = 'none';
-  }, 2400);
-}
-
-function showPage(page) {
-  ['home', 'editor', 'years', 'backup'].forEach(id => {
-    document.getElementById(id).classList.toggle('hidden', id !== page);
-  });
-  if (page === 'years') renderYears();
-  if (page === 'home') render();
-  toggleDrawer(false);
-}
-
-function toggleDrawer(force) {
-  const drawer = document.getElementById('drawer');
-  const shouldShow = force === undefined ? !drawer.classList.contains('show') : Boolean(force);
-  drawer.classList.toggle('show', shouldShow);
-}
-
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
-}
-
-function render() {
-  const select = document.getElementById('yearSelect');
-  const yearKeys = Object.keys(data.years);
-  select.innerHTML = yearKeys.map(y =>
-    `<option ${y === currentYear ? 'selected' : ''} value="${esc(y)}">${esc(y)}</option>`
-  ).join('');
-
-  const listData = records();
-  const sum = listData.reduce((acc, item) => acc + Number(item.amount || 0), 0);
-  document.getElementById('total').textContent = money(sum);
-  document.getElementById('count').textContent = listData.length;
-
-  const listEl = document.getElementById('expenseList');
-  if (!listData.length) {
-    listEl.innerHTML = '<div class="empty">لا توجد مصروفات في هذه السنة.</div>';
-    return;
-  }
-
-  const sorted = listData.slice().sort((a, b) =>
-    String(b.date || '').localeCompare(String(a.date || '')) || Number(b.id) - Number(a.id)
-  );
-
-  listEl.innerHTML = sorted.map(item => `
-    <article class="expense" onclick="this.classList.toggle('open')">
-      <div class="row">
-        <div>
-          <div class="expname">${esc(item.name)}</div>
-          <div class="date">${esc(item.date || '')}</div>
-        </div>
-        <div class="amount">${money(item.amount)} ريال</div>
-      </div>
-      <div class="details">
-        <div class="muted">${esc(item.note || 'لا توجد ملاحظات')}</div>
-        <div class="actions">
-          <button class="secondary" onclick="event.stopPropagation();editExpense(${Number(item.id)})">✎ تعديل</button>
-          <button class="danger" onclick="event.stopPropagation();deleteExpense(${Number(item.id)})">حذف</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
-}
-
-function changeYear() {
-  currentYear = document.getElementById('yearSelect').value;
-  persist();
-  render();
-}
-
-function openEditor() {
-  editingId = null;
-  document.getElementById('editorTitle').textContent = 'إضافة مصروف';
-  document.getElementById('expenseName').value = '';
-  document.getElementById('expenseAmount').value = '';
-  document.getElementById('expenseNote').value = '';
-  document.getElementById('expenseDate').value = new Date().toISOString().slice(0, 10);
-  showPage('editor');
-}
-
-function editExpense(id) {
-  const item = records().find(r => Number(r.id) === Number(id));
-  if (!item) return;
-  editingId = Number(id);
-  document.getElementById('editorTitle').textContent = 'تعديل المصروف';
-  document.getElementById('expenseName').value = item.name || '';
-  document.getElementById('expenseAmount').value = item.amount ?? '';
-  document.getElementById('expenseDate').value = item.date || '';
-  document.getElementById('expenseNote').value = item.note || '';
-  showPage('editor');
-}
-
-function saveExpense() {
-  const name = document.getElementById('expenseName').value.trim();
-  const amountRaw = document.getElementById('expenseAmount').value;
-  const amount = Number(amountRaw);
-  const date = document.getElementById('expenseDate').value;
-  const note = document.getElementById('expenseNote').value.trim();
-
-  if (!name || amountRaw === '' || Number.isNaN(amount) || amount < 0 || !date) {
-    showToast('أكمل الاسم والمبلغ والتاريخ بشكل صحيح');
-    return;
-  }
-
-  const list = records();
-  if (editingId !== null) {
-    const target = list.find(r => Number(r.id) === Number(editingId));
-    if (target) {
-      target.name = name;
-      target.amount = amount;
-      target.date = date;
-      target.note = note;
-    }
-  } else {
-    list.push({
-      id: Date.now() + Math.floor(Math.random() * 1000),
-      name,
-      amount,
-      date,
-      note
-    });
-  }
-
-  editingId = null;
-  persist();
-  showPage('home');
-  showToast('تم حفظ المصروف بنجاح');
-}
-
-function deleteExpense(id) {
-  if (!confirm('هل تريد حذف هذا المصروف؟')) return;
-  data.years[currentYear] = records().filter(r => Number(r.id) !== Number(id));
-  persist();
-  render();
-  showToast('تم حذف المصروف');
-}
-
-function renderYears() {
-  const container = document.getElementById('yearsList');
-  const keys = Object.keys(data.years).sort().reverse();
-  container.innerHTML = keys.map(y => {
-    const count = Array.isArray(data.years[y]) ? data.years[y].length : 0;
-    const isCurrent = y === currentYear;
-    const encoded = encodeURIComponent(y);
-    return `
-      <div class="yearitem row">
-        <div>
-          <b>${esc(y)}</b>
-          <div class="muted">${count} مصروف</div>
-        </div>
-        <button class="${isCurrent ? 'primary' : 'secondary'}" onclick="selectYearEncoded('${encoded}')">
-          ${isCurrent ? 'السنة الحالية' : 'فتح السنة'}
-        </button>
-      </div>
-    `;
-  }).join('');
-}
-
-function selectYearEncoded(encoded) {
-  const y = decodeURIComponent(encoded);
-  if (!data.years[y]) return;
-  currentYear = y;
-  persist();
-  showPage('home');
-  showToast('تم فتح السنة ' + y);
-}
-
-function createYear() {
-  const input = document.getElementById('newYear');
-  const y = input.value.trim();
-  if (!y) {
-    showToast('اكتب اسم السنة أولاً');
-    return;
-  }
-  if (Object.prototype.hasOwnProperty.call(data.years, y)) {
-    showToast('هذه السنة موجودة بالفعل');
-    return;
-  }
-  data.years[y] = [];
-  currentYear = y;
-  input.value = '';
-  persist();
-  showPage('home');
-  showToast('تم إنشاء سنة مستقلة');
-}
-
-function downloadFile(filename, content, mimeType) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-function exportExcel() {
-  const rows = [
-    ['التاريخ', 'اسم المصروف', 'المبلغ', 'الملاحظات'],
-    ...records().map(item => [item.date || '', item.name || '', Number(item.amount || 0), item.note || ''])
-  ];
-  const csvBody = rows
-    .map(row => row.map(cell => '"' + String(cell ?? '').replace(/"/g, '""') + '"').join(','))
-    .join('\r\n');
-  const csvWithBom = '\ufeff' + csvBody;
-  const safeYear = String(currentYear).replace(/[\\/:*?"<>|]/g, '-');
-  downloadFile('مصاريفي-' + safeYear + '.csv', csvWithBom, 'text/csv;charset=utf-8;');
-  showToast('تم تجهيز ملف Excel');
-}
-
-function exportBackup() {
-  const jsonText = JSON.stringify(data, null, 2);
-  downloadFile('نسخة-مصاريفي-احتياطية.json', jsonText, 'application/json;charset=utf-8;');
-  showToast('تم تنزيل النسخة الاحتياطية');
-}
-
-function importBackup(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(reader.result);
-      if (!parsed || typeof parsed.years !== 'object' || Array.isArray(parsed.years)) {
-        throw new Error('invalid');
-      }
-      const keys = Object.keys(parsed.years);
-      if (!keys.length) throw new Error('empty');
-      keys.forEach(k => {
-        if (!Array.isArray(parsed.years[k])) parsed.years[k] = [];
-      });
-      data = parsed;
-      currentYear = (parsed.currentYear && parsed.years[parsed.currentYear]) ? parsed.currentYear : keys[0];
-      persist();
-      render();
-      showToast('تمت استعادة النسخة بنجاح');
-    } catch (e) {
-      showToast('ملف النسخة غير صالح');
-    }
-    event.target.value = '';
-  };
-  reader.readAsText(file);
-}
-
+const KEY='masarefi1_html_preview_v1';
+let data=loadData(), currentYear=data.currentYear, editingId=null;
+function loadData(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.years&&typeof x.years==='object'){if(!x.currentYear||!x.years[x.currentYear])x.currentYear=Object.keys(x.years)[0]||'2026-2027';return x}}catch(e){}return {currentYear:'2026-2027',years:{'2026-2027':[{id:1,name:'مشتريات المنزل',amount:250,date:'2026-12-07',note:'مشتريات يومية'},{id:2,name:'مواصلات',amount:80,date:'2026-12-06',note:'تنقلات'},{id:3,name:'مصروف المدرسة',amount:150,date:'2026-12-05',note:'احتياجات مدرسية'}],'2025-2026':[],'2024-2025':[]}}}
+function persist(){data.currentYear=currentYear;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){showToast('تعذر حفظ البيانات في المتصفح')}}
+function records(){if(!Array.isArray(data.years[currentYear]))data.years[currentYear]=[];return data.years[currentYear]}
+function money(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.style.display='none',2200)}
+function showPage(p){['home','editor','years','backup'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));if(p==='years')renderYears();if(p==='home')render();toggleDrawer(false)}
+function toggleDrawer(force){let d=document.getElementById('drawer');d.classList.toggle('show',force===undefined?!d.classList.contains('show'):force)}
+function render(){let s=document.getElementById('yearSelect');s.innerHTML=Object.keys(data.years).map(y=>`<option ${y===currentYear?'selected':''} value="${esc(y)}">${esc(y)}</option>`).join('');let a=records();document.getElementById('total').textContent=money(a.reduce((v,e)=>v+Number(e.amount||0),0));document.getElementById('count').textContent=a.length;let list=document.getElementById('expenseList');list.innerHTML=a.length?a.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||Number(y.id)-Number(x.id)).map(e=>`<article class="expense" onclick="this.classList.toggle('open')"><div class="row"><div><div class="expname">${esc(e.name)}</div><div class="date">${esc(e.date||'')}</div></div><div class="amount">${money(e.amount)} ريال</div></div><div class="details"><div class="muted">${esc(e.note||'لا توجد ملاحظات')}</div><div class="actions"><button class="secondary" onclick="event.stopPropagation();editExpense(${Number(e.id)})">✎ تعديل</button><button class="danger" onclick="event.stopPropagation();deleteExpense(${Number(e.id)})">حذف</button></div></div></article>`).join(''):'<div class="empty">لا توجد مصروفات في هذه السنة.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function changeYear(){currentYear=document.getElementById('yearSelect').value;persist();render()}
+function openEditor(){editingId=null;document.getElementById('editorTitle').textContent='إضافة مصروف';['expenseName','expenseAmount','expenseNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);showPage('editor')}
+function editExpense(id){let e=records().find(x=>Number(x.id)===Number(id));if(!e)return;editingId=Number(id);document.getElementById('editorTitle').textContent='تعديل المصروف';document.getElementById('expenseName').value=e.name||'';document.getElementById('expenseAmount').value=e.amount??'';document.getElementById('expenseDate').value=e.date||'';document.getElementById('expenseNote').value=e.note||'';showPage('editor')}
+function saveExpense(){let name=document.getElementById('expenseName').value.trim(),amountRaw=document.getElementById('expenseAmount').value,amount=Number(amountRaw),date=document.getElementById('expenseDate').value,note=document.getElementById('expenseNote').value.trim();if(!name||amountRaw===''||Number.isNaN(amount)||amount<0||!date){showToast('أكمل الاسم والمبلغ والتاريخ بشكل صحيح');return}let a=records();if(editingId!==null){let e=a.find(x=>Number(x.id)===Number(editingId));if(e)Object.assign(e,{name,amount,date,note})}else a.push({id:Date.now()+Math.floor(Math.random()*1000),name,amount,date,note});editingId=null;persist();showPage('home');showToast('تم حفظ المصروف')}
+function deleteExpense(id){if(!confirm('هل تريد حذف هذا المصروف؟'))return;data.years[currentYear]=records().filter(e=>Number(e.id)!==Number(id));persist();render();showToast('تم حذف المصروف')}
+function renderYears(){document.getElementById('yearsList').innerHTML=Object.keys(data.years).sort().reverse().map(y=>{let enc=encodeURIComponent(y);return `<div class="yearitem row"><div><b>${esc(y)}</b><div class="muted">${(data.years[y]||[]).length} مصروف</div></div><button class="${y===currentYear?'primary':'secondary'}" onclick="selectYear('${enc}')">${y===currentYear?'السنة الحالية':'فتح السنة'}</button></div>`}).join('')}
+function selectYear(enc){let y=decodeURIComponent(enc);if(!data.years[y])return;currentYear=y;persist();showPage('home');showToast('تم فتح السنة '+y)}
+function createYear(){let y=document.getElementById('newYear').value.trim();if(!y){showToast('اكتب اسم السنة أولاً');return}if(Object.prototype.hasOwnProperty.call(data.years,y)){showToast('هذه السنة موجودة بالفعل');return}data.years[y]=[];currentYear=y;document.getElementById('newYear').value='';persist();showPage('home');showToast('تم إنشاء سنة مستقلة')}
+function download(name,content,type){try{let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}catch(e){showToast('تعذر تنزيل الملف في هذا الوضع')}}
+function exportExcel(){let rows=[['التاريخ','اسم المصروف','المبلغ','الملاحظات'],...records().map(e=>[e.date||'',e.name||'',Number(e.amount||0),e.note||''])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let safeYear=String(currentYear).replace(/[\\/:*?"<>|]/g,'-');download('مصاريفي-'+safeYear+'.csv',csv,'text/csv;charset=utf-8;');showToast('تم تجهيز ملف Excel')}
+function exportBackup(){download('نسخة-مصاريفي-احتياطية.json',JSON.stringify(data,null,2),'application/json;charset=utf-8;');showToast('تم تنزيل النسخة الاحتياطية')}
+function importBackup(ev){let f=ev.target.files&&ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x.years!=='object'||Array.isArray(x.years))throw Error();Object.keys(x.years).forEach(k=>{if(!Array.isArray(x.years[k]))x.years[k]=[]});data=x;currentYear=(x.currentYear&&x.years[x.currentYear])?x.currentYear:(Object.keys(x.years)[0]||'2026-2027');persist();render();showToast('تمت استعادة النسخة بنجاح')}catch(e){showToast('ملف النسخة غير صالح')}ev.target.value=''};r.readAsText(f)}
 render();
 </script>
-</body>
-</html>
+</body></html>

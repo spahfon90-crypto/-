@@ -6,10 +6,8 @@
     <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>مصاريف الشامي</title>
-    <!-- أيقونة التطبيق المدمجة (SVG Data URI) -->
+    <title>الشامي – مصاريفي</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238ec63f'/%3E%3Cstop offset='100%25' stop-color='%234b8f12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Crect x='96' y='140' width='320' height='232' rx='36' fill='%23111111'/%3E%3Crect x='310' y='216' width='126' height='80' rx='18' fill='%23f3b026'/%3E%3Ccircle cx='348' cy='256' r='14' fill='%23111111'/%3E%3Ctext x='205' y='282' font-family='Arial, sans-serif' font-size='95' font-weight='bold' fill='%238ec63f' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238ec63f'/%3E%3Cstop offset='100%25' stop-color='%234b8f12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='110' fill='url(%23g)'/%3E%3Crect x='96' y='140' width='320' height='232' rx='36' fill='%23111111'/%3E%3Crect x='310' y='216' width='126' height='80' rx='18' fill='%23f3b026'/%3E%3Ccircle cx='348' cy='256' r='14' fill='%23111111'/%3E%3Ctext x='205' y='282' font-family='Arial, sans-serif' font-size='95' font-weight='bold' fill='%238ec63f' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
     <style>
         :root {
             --bg-main: #f2f2f2;
@@ -46,7 +44,6 @@
             overflow: hidden;
         }
 
-        /* شريط التنقل العلوي بين الشاشات + زر القائمة الجانبية */
         .top-tabs {
             display: flex;
             align-items: center;
@@ -82,7 +79,6 @@
             border-bottom: 3px solid #8ec63f;
         }
 
-        /* القائمة الجانبية المنزلقة (Drawer) */
         .drawer-overlay {
             display: none;
             position: fixed;
@@ -98,8 +94,8 @@
         .side-drawer {
             position: fixed;
             top: 0;
-            right: -280px;
-            width: 270px;
+            right: -285px;
+            width: 275px;
             height: 100%;
             background: #181818;
             color: #fff;
@@ -116,7 +112,7 @@
 
         .drawer-header {
             background: linear-gradient(180deg, #2c2c2c 0%, #111 100%);
-            padding: 22px 16px;
+            padding: 20px 16px;
             border-bottom: 2px solid #8ec63f;
             display: flex;
             align-items: center;
@@ -137,7 +133,7 @@
         }
 
         .drawer-header-text h3 {
-            font-size: 18px;
+            font-size: 17px;
             color: #8ec63f;
             margin-bottom: 3px;
         }
@@ -149,7 +145,7 @@
 
         .drawer-list {
             flex: 1;
-            padding: 8px 0;
+            padding: 6px 0;
             overflow-y: auto;
         }
 
@@ -158,13 +154,13 @@
             background: none;
             border: none;
             color: #eee;
-            padding: 14px 18px;
+            padding: 13px 16px;
             text-align: right;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             border-bottom: 1px solid #262626;
             cursor: pointer;
         }
@@ -181,7 +177,6 @@
             border-top: 1px solid #262626;
         }
 
-        /* شاشة القفل بكلمة المرور */
         .lock-screen {
             position: fixed;
             inset: 0;
@@ -235,7 +230,6 @@
             margin-bottom: 14px;
         }
 
-        /* منطقة الهيدر العلوي */
         .header-wrapper {
             background: var(--black-bar);
             padding: 8px 10px 10px;
@@ -252,7 +246,7 @@
             padding: 10px 15px;
             text-align: center;
             color: #fff;
-            font-size: 21px;
+            font-size: 20px;
             font-weight: bold;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
             border-radius: 12px;
@@ -270,7 +264,6 @@
             opacity: 0.95;
         }
 
-        /* زر الأمس / اليوم في الهيدر */
         .yesterday-btn {
             background: none;
             border: none;
@@ -278,7 +271,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             padding: 4px 6px;
@@ -297,7 +290,6 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
-        /* حاوية المحتوى الرئيسي */
         .main-container {
             flex: 1;
             display: flex;
@@ -305,7 +297,6 @@
             overflow: hidden;
         }
 
-        /* الشريط الجانبي للأشهر في شاشة السنة */
         .months-sidebar {
             width: 58px;
             background: var(--black-bar);
@@ -319,7 +310,7 @@
             padding: 14px 0;
             text-align: center;
             color: #fff;
-            font-size: 21px;
+            font-size: 20px;
             font-weight: bold;
             border-bottom: 1px solid #222;
             cursor: pointer;
@@ -330,7 +321,6 @@
             color: #fff;
         }
 
-        /* قائمة الفئات أو العمليات */
         .list-area {
             flex: 1;
             overflow-y: auto;
@@ -359,8 +349,8 @@
         }
 
         .cat-icon {
-            font-size: 30px;
-            width: 38px;
+            font-size: 28px;
+            width: 36px;
             text-align: center;
             flex-shrink: 0;
         }
@@ -371,7 +361,7 @@
         }
 
         .cat-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             color: #111;
         }
@@ -396,7 +386,7 @@
         }
 
         .green-amount {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
             color: #2e7d32;
             direction: ltr;
@@ -411,15 +401,9 @@
             opacity: 0.85;
         }
 
-        .edit-icon-btn {
-            color: #10608a;
-        }
+        .edit-icon-btn { color: #10608a; }
+        .del-icon-btn  { color: #c62828; }
 
-        .del-icon-btn {
-            color: #c62828;
-        }
-
-        /* الفوتر السفلي الأسود للمجموع */
         .footer-total {
             background: var(--black-bar);
             color: #fff;
@@ -437,7 +421,7 @@
             border: 1px solid #a4e048;
             border-radius: 6px;
             padding: 8px 16px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
             display: flex;
@@ -455,7 +439,7 @@
         }
 
         .total-label {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: bold;
             color: #fff;
             display: flex;
@@ -464,14 +448,13 @@
         }
 
         .total-val {
-            font-size: 24px;
+            font-size: 23px;
             font-weight: bold;
             color: #fff;
             direction: ltr;
             margin-top: 2px;
         }
 
-        /* شاشات داخلية كاملة (التفاصيل + التقارير والتحليل + إدارة التصنيفات) */
         .full-overlay-view {
             position: fixed;
             inset: 0;
@@ -505,7 +488,6 @@
             cursor: pointer;
         }
 
-        /* تنسيق شاشة التقارير والتحليل */
         .report-filter-bar {
             background: #222;
             padding: 10px 14px;
@@ -584,7 +566,6 @@
             transition: width 0.3s ease;
         }
 
-        /* شبكة اختيار الأيقونات للتصنيف الجديد */
         .emoji-picker-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -613,7 +594,6 @@
             background: #e8f5e9;
         }
 
-        /* النوافذ المنبثقة */
         .modal {
             display: none;
             position: fixed;
@@ -645,7 +625,7 @@
             background: #1a1a1a;
             color: #fff;
             padding: 14px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             display: flex;
             justify-content: space-between;
@@ -693,7 +673,7 @@
             color: #fff;
             border: none;
             border-radius: 8px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -736,7 +716,6 @@
 </head>
 <body>
 
-    <!-- شاشة القفل بكلمة المرور -->
     <div id="lockScreen" class="lock-screen">
         <div class="lock-box">
             <h2>🔒 التطبيق محمي</h2>
@@ -746,14 +725,13 @@
         </div>
     </div>
 
-    <!-- القائمة الجانبية المنزلقة -->
     <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
     <aside id="sideDrawer" class="side-drawer">
         <div class="drawer-header">
             <div class="app-badge-icon">💰</div>
             <div class="drawer-header-text">
-                <h3>مصاريف الشامي</h3>
-                <p>الإعدادات والتصنيفات والتقارير</p>
+                <h3>الشامي – مصاريفي</h3>
+                <p id="activeYearBadge">السنة الحالية: 2026</p>
             </div>
         </div>
         <div class="drawer-list">
@@ -761,9 +739,17 @@
                 <span>➕</span>
                 <span>إضافة / إدارة التصنيفات</span>
             </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); openYearsModal();">
+                <span>📅</span>
+                <span>السنوات المالية</span>
+            </button>
             <button class="drawer-item" onclick="toggleDrawer(false); openReportsView();">
                 <span>📊</span>
                 <span>التحليل والتقارير المالية</span>
+            </button>
+            <button class="drawer-item" onclick="toggleDrawer(false); exportExcelCSV();">
+                <span>📗</span>
+                <span>تصدير إلى Excel (CSV)</span>
             </button>
             <button class="drawer-item" onclick="toggleDrawer(false); openPasswordModal();">
                 <span>🔒</span>
@@ -779,12 +765,11 @@
             </button>
         </div>
         <div class="drawer-footer">
-            مصاريف الشامي • يعمل بدون إنترنت
+            الشامي – مصاريفي • يعمل بدون إنترنت
         </div>
     </aside>
     <input type="file" id="importFileInput" accept=".json,.txt" class="hidden" onchange="importBackup(event)">
 
-    <!-- أزرار التنقل العلوية + زر القائمة ☰ -->
     <div class="top-tabs">
         <button class="menu-trigger" onclick="toggleDrawer(true)" title="القائمة">☰</button>
         <button class="tab-btn active" onclick="switchTab('today', this)">مصاريف اليوم</button>
@@ -792,7 +777,6 @@
         <button class="tab-btn" onclick="switchTab('year', this)">مصاريف السنة</button>
     </div>
 
-    <!-- الهيدر -->
     <div class="header-wrapper">
         <div id="headerBox" class="screen-header header-today">
             <div id="headerTitle">مصاريف اليوم</div>
@@ -804,13 +788,11 @@
         </button>
     </div>
 
-    <!-- المحتوى -->
     <div class="main-container">
         <div id="listArea" class="list-area"></div>
         <div id="monthsSidebar" class="months-sidebar hidden"></div>
     </div>
 
-    <!-- الفوتر السفلي -->
     <div class="footer-total">
         <button id="addBtnFooter" class="add-inline-btn" onclick="openAddModal()">
             <span>إضافة</span>
@@ -826,10 +808,9 @@
         </div>
     </div>
 
-    <!-- الشاشة الداخلية لتفاصيل المصروف -->
     <div id="detailsView" class="full-overlay-view">
         <div class="details-top-bar">
-            <span id="detailsHeaderTitle" style="font-size:18px; font-weight:bold;">تفاصيل المصروف</span>
+            <span id="detailsHeaderTitle" style="font-size:17px; font-weight:bold;">تفاصيل المصروف</span>
             <button class="back-btn" onclick="closeView('detailsView')">رجوع ↩</button>
         </div>
         <div id="detailsListArea" class="list-area"></div>
@@ -844,16 +825,15 @@
         </div>
     </div>
 
-    <!-- شاشة التحليل والتقارير -->
     <div id="reportsView" class="full-overlay-view">
         <div class="details-top-bar">
-            <span style="font-size:18px; font-weight:bold;">📊 التحليل والتقارير</span>
+            <span style="font-size:17px; font-weight:bold;">📊 التحليل والتقارير</span>
             <button class="back-btn" onclick="closeView('reportsView')">رجوع ↩</button>
         </div>
         <div class="report-filter-bar">
             <select id="reportScopeSelect" onchange="renderReports()">
                 <option value="month">تقرير الشهر الحالي</option>
-                <option value="year">تقرير السنة الكاملة</option>
+                <option value="year">تقرير السنة المختارة</option>
                 <option value="all">جميع السجلات</option>
             </select>
         </div>
@@ -861,7 +841,6 @@
         <div id="reportListArea" class="list-area"></div>
     </div>
 
-    <!-- نافذة إضافة / تعديل عملية -->
     <div id="addModal" class="modal">
         <div class="modal-box">
             <div class="modal-header">
@@ -871,12 +850,12 @@
             <div class="modal-body">
                 <input type="hidden" id="editTxId" value="">
                 <div class="form-group">
-                    <label>فئة المصروف (تتبع لأي مصروف في الشهر):</label>
+                    <label>فئة المصروف:</label>
                     <select id="txCategory"></select>
                 </div>
                 <div class="form-group">
                     <label>اسم العملية / البيان:</label>
-                    <input type="text" id="txNote" placeholder="مثال: مصروف الاولاد، متطلبات للمنزل...">
+                    <input type="text" id="txNote" placeholder="مثال: مصروف الأولاد، متطلبات للمنزل...">
                 </div>
                 <div class="form-group">
                     <label>المبلغ:</label>
@@ -891,7 +870,26 @@
         </div>
     </div>
 
-    <!-- نافذة التصدير الاحتياطي البديلة (لضمان العمل في جميع المتصفحات وتطبيقات WebView) -->
+    <div id="yearsModal" class="modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>📅 إدارة السنوات المالية</span>
+                <button class="close-modal" onclick="closeModal('yearsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>اختر السنة المالية النشطة:</label>
+                    <select id="yearPickerSelect" onchange="changeActiveYear(this.value)"></select>
+                </div>
+                <div class="form-group">
+                    <label>إضافة سنة جديدة (مثال: 2027):</label>
+                    <input type="number" id="newYearInput" placeholder="2027">
+                </div>
+                <button class="save-btn" onclick="addNewYear()">إضافة السنة وتفعيلها</button>
+            </div>
+        </div>
+    </div>
+
     <div id="exportModal" class="modal">
         <div class="modal-box">
             <div class="modal-header">
@@ -900,7 +898,7 @@
             </div>
             <div class="modal-body">
                 <p style="font-size:13px; color:#444; margin-bottom:10px;">
-                    إذا لم يبدأ التحميل التلقائي على هاتفك، يمكنك نسخ النص أدناه وحفظه في ملف أو ملاحظة، أو الضغط على زر تحميل الملف:
+                    يمكنك تنزيل ملف JSON أو نسخ النص مباشرة لحفظه في مكان آمن:
                 </p>
                 <button class="save-btn" style="margin-bottom:10px;" onclick="downloadBackupFileDirect()">⬇️ تحميل ملف النسخة (.json)</button>
                 <button class="secondary-btn" style="margin-top:0; margin-bottom:10px;" onclick="copyBackupText()">📋 نسخ نص النسخة الاحتياطية</button>
@@ -909,7 +907,6 @@
         </div>
     </div>
 
-    <!-- نافذة إضافة / إدارة التصنيفات -->
     <div id="categoriesModal" class="modal">
         <div class="modal-box">
             <div class="modal-header">
@@ -934,7 +931,6 @@
         </div>
     </div>
 
-    <!-- نافذة إدارة كلمة المرور -->
     <div id="passwordModal" class="modal">
         <div class="modal-box">
             <div class="modal-header">
@@ -970,33 +966,46 @@
         const STORAGE_KEY = 'alshami_expenses_v3';
         const CATS_KEY    = 'alshami_custom_cats_v1';
         const PASS_KEY    = 'alshami_expenses_pass';
+        const YEARS_KEY   = 'alshami_years_v1';
 
         let customCategories = JSON.parse(localStorage.getItem(CATS_KEY)) || [];
         let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
         let currentTab = 'today';
         let viewingYesterday = false;
         let selectedEmoji = EMOJI_CHOICES[0];
-
-        // حفظ سياق شاشة التفاصيل المفتوحة لتحديثها مباشرة عند التعديل أو الحذف
         let activeDetailsContext = null;
+
+        const nowObj = new Date();
+        const systemYear = nowObj.getFullYear();
+        const currentMonth = nowObj.getMonth() + 1;
+
+        let savedYears = JSON.parse(localStorage.getItem(YEARS_KEY)) || [systemYear - 1, systemYear, systemYear + 1];
+        let activeYear = Number(localStorage.getItem('alshami_active_year')) || systemYear;
+        if (!savedYears.includes(activeYear)) {
+            savedYears.push(activeYear);
+            savedYears.sort((a, b) => a - b);
+        }
+        let selectedYearMonth = currentMonth;
 
         function getAllCategories() {
             return [...DEFAULT_CATEGORIES, ...customCategories];
         }
 
-        function getDateStr(offsetDays = 0) {
+        function getDateStr(offsetDays = 0, targetYear = activeYear) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${targetYear}-${m}-${day}`;
+        }
+
+        function getTodayRealStr() {
+            const d = new Date();
             const y = d.getFullYear();
             const m = String(d.getMonth() + 1).padStart(2, '0');
             const day = String(d.getDate()).padStart(2, '0');
             return `${y}-${m}-${day}`;
         }
-
-        const nowObj = new Date();
-        const currentYear = nowObj.getFullYear();
-        const currentMonth = nowObj.getMonth() + 1;
-        let selectedYearMonth = currentMonth;
 
         function init() {
             const savedPass = localStorage.getItem(PASS_KEY);
@@ -1005,6 +1014,7 @@
                 updatePassMenuUI();
             }
 
+            updateYearBadge();
             refreshCategoryDropdown();
 
             const sidebar = document.getElementById('monthsSidebar');
@@ -1022,6 +1032,50 @@
             }
 
             render();
+        }
+
+        function updateYearBadge() {
+            document.getElementById('activeYearBadge').textContent = `السنة المالية: ${activeYear}`;
+        }
+
+        function openYearsModal() {
+            const sel = document.getElementById('yearPickerSelect');
+            sel.innerHTML = '';
+            savedYears.slice().sort((a, b) => b - a).forEach(y => {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = `سنة ${y}`;
+                if (Number(y) === Number(activeYear)) opt.selected = true;
+                sel.appendChild(opt);
+            });
+            document.getElementById('newYearInput').value = '';
+            document.getElementById('yearsModal').classList.add('show');
+        }
+
+        function changeActiveYear(val) {
+            activeYear = Number(val);
+            localStorage.setItem('alshami_active_year', String(activeYear));
+            updateYearBadge();
+            render();
+        }
+
+        function addNewYear() {
+            const y = Number(document.getElementById('newYearInput').value.trim());
+            if (!y || y < 2000 || y > 2100) {
+                alert('يرجى إدخال سنة صحيحة مثل 2027');
+                return;
+            }
+            if (!savedYears.includes(y)) {
+                savedYears.push(y);
+                savedYears.sort((a, b) => a - b);
+                localStorage.setItem(YEARS_KEY, JSON.stringify(savedYears));
+            }
+            activeYear = y;
+            localStorage.setItem('alshami_active_year', String(activeYear));
+            updateYearBadge();
+            closeModal('yearsModal');
+            render();
+            alert(`تمت إضافة وتفعيل سنة ${y}`);
         }
 
         function refreshCategoryDropdown() {
@@ -1047,7 +1101,6 @@
             }
         }
 
-        /* إدارة التصنيفات المخصصة */
         function openCategoriesManager() {
             document.getElementById('newCatName').value = '';
             selectedEmoji = EMOJI_CHOICES[0];
@@ -1106,11 +1159,11 @@
             refreshCategoryDropdown();
             renderCustomCatsList();
             render();
-            alert('تم إضافة التصنيف بنجاح وسيظهر في جميع الشاشات!');
+            alert('تم إضافة التصنيف بنجاح!');
         }
 
         function deleteCustomCategory(id) {
-            if (confirm('هل تريد حذف هذا التصنيف؟ (لن تحذف العمليات المسجلة سابقاً وستظهر تحت مصاريف أخرى)')) {
+            if (confirm('هل تريد حذف هذا التصنيف؟')) {
                 customCategories = customCategories.filter(c => c.id !== id);
                 localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
                 refreshCategoryDropdown();
@@ -1119,7 +1172,6 @@
             }
         }
 
-        /* شاشة التحليل والتقارير */
         function openReportsView() {
             document.getElementById('reportsView').classList.add('show');
             renderReports();
@@ -1132,10 +1184,10 @@
 
             let filteredTxs = [];
             if (scope === 'month') {
-                const prefix = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
+                const prefix = `${activeYear}-${String(currentMonth).padStart(2, '0')}`;
                 filteredTxs = transactions.filter(t => t.date.startsWith(prefix));
             } else if (scope === 'year') {
-                const prefix = `${currentYear}-`;
+                const prefix = `${activeYear}-`;
                 filteredTxs = transactions.filter(t => t.date.startsWith(prefix));
             } else {
                 filteredTxs = [...transactions];
@@ -1191,7 +1243,38 @@
             });
         }
 
-        /* إدارة كلمة المرور */
+        function exportExcelCSV() {
+            const yearTxs = transactions.filter(t => t.date.startsWith(`${activeYear}-`));
+            const allCats = getAllCategories();
+            const rows = [['التاريخ', 'التصنيف', 'البيان / الملاحظات', 'المبلغ']];
+            yearTxs.forEach(tx => {
+                const cat = allCats.find(c => c.id === tx.category) || DEFAULT_CATEGORIES[8];
+                rows.push([
+                    tx.date || '',
+                    cat.name || '',
+                    tx.note || '',
+                    Number(tx.amount || 0).toFixed(2)
+                ]);
+            });
+            const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+            try {
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `مصاريف-الشامي-${activeYear}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 400);
+                alert(`تم تصدير ملف Excel لسنة ${activeYear} (${yearTxs.length} عملية).`);
+            } catch (e) {
+                alert('تعذر تنزيل ملف Excel في هذا الوضع.');
+            }
+        }
+
         function checkPassword() {
             const input = document.getElementById('unlockInput').value;
             const savedPass = localStorage.getItem(PASS_KEY);
@@ -1238,12 +1321,13 @@
             else remBtn.classList.add('hidden');
         }
 
-        /* إصلاح التصدير الاحتياطي ليعمل على المتصفح و WebView والملفات المحلية */
         function getBackupString() {
             const backupPayload = {
                 app: 'alshami_expenses',
-                version: 2,
-                exportedAt: getDateStr(0),
+                version: 3,
+                exportedAt: getTodayRealStr(),
+                activeYear: activeYear,
+                years: savedYears,
                 transactions: transactions,
                 customCategories: customCategories
             };
@@ -1260,7 +1344,7 @@
         function downloadBackupFileDirect(showNotice = true) {
             try {
                 const dataStr = getBackupString();
-                const fileName = `alshami_backup_${getDateStr(0)}.json`;
+                const fileName = `alshami_backup_${getTodayRealStr()}.json`;
                 const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -1326,9 +1410,18 @@
                                 localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
                                 refreshCategoryDropdown();
                             }
+                            if (Array.isArray(imported.years) && imported.years.length > 0) {
+                                savedYears = imported.years;
+                                localStorage.setItem(YEARS_KEY, JSON.stringify(savedYears));
+                            }
+                            if (imported.activeYear) {
+                                activeYear = Number(imported.activeYear);
+                                localStorage.setItem('alshami_active_year', String(activeYear));
+                                updateYearBadge();
+                            }
                             localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
                             render();
-                            alert('تم استيراد البيانات والتصنيفات بنجاح!');
+                            alert('تم استيراد البيانات بنجاح!');
                         }
                     } else {
                         alert('صيغة الملف غير صالحة.');
@@ -1375,7 +1468,7 @@
                 addBtnFooter.classList.remove('hidden');
                 sidebar.classList.add('hidden');
 
-                const targetDate = viewingYesterday ? getDateStr(-1) : getDateStr(0);
+                const targetDate = viewingYesterday ? getDateStr(-1, activeYear) : getDateStr(0, activeYear);
                 headerTitle.textContent = viewingYesterday ? 'مصاريف الأمس' : 'مصاريف اليوم';
                 headerSub.textContent = targetDate;
                 yesterdayText.textContent = viewingYesterday ? 'اليوم' : 'الأمس';
@@ -1383,7 +1476,7 @@
                 const dayTxs = transactions.filter(t => t.date === targetDate);
 
                 if (dayTxs.length === 0) {
-                    listArea.innerHTML = `<div class="empty-msg">لا توجد عمليات مسجلة في ${viewingYesterday ? 'الأمس' : 'هذا اليوم'}.<br>اضغط على زر (إضافة +) بالأسفل.</div>`;
+                    listArea.innerHTML = `<div class="empty-msg">لا توجد عمليات مسجلة في ${viewingYesterday ? 'الأمس' : 'هذا اليوم'} (${targetDate}).<br>اضغط على زر (إضافة +) بالأسفل.</div>`;
                 } else {
                     dayTxs.slice().reverse().forEach(tx => {
                         const cat = allCats.find(c => c.id === tx.category) || DEFAULT_CATEGORIES[8];
@@ -1412,22 +1505,22 @@
             } else if (currentTab === 'month') {
                 headerBox.className = 'screen-header header-month';
                 headerTitle.textContent = 'مصاريف الشهر الحالي';
-                headerSub.textContent = `شهر ${String(currentMonth).padStart(2, '0')} / ${currentYear}`;
+                headerSub.textContent = `شهر ${String(currentMonth).padStart(2, '0')} / ${activeYear}`;
                 yesterdayBtn.classList.add('hidden');
                 addBtnFooter.classList.add('hidden');
                 sidebar.classList.add('hidden');
 
-                renderCategoriesSummary(currentYear, currentMonth, listArea, (sum) => total = sum);
+                renderCategoriesSummary(activeYear, currentMonth, listArea, (sum) => total = sum);
 
             } else if (currentTab === 'year') {
                 headerBox.className = 'screen-header header-year';
                 headerTitle.textContent = 'مصاريف السنة';
-                headerSub.textContent = `سنة ${currentYear} - شهر ${String(selectedYearMonth).padStart(2, '0')}`;
+                headerSub.textContent = `سنة ${activeYear} - شهر ${String(selectedYearMonth).padStart(2, '0')}`;
                 yesterdayBtn.classList.add('hidden');
                 addBtnFooter.classList.add('hidden');
                 sidebar.classList.remove('hidden');
 
-                renderCategoriesSummary(currentYear, selectedYearMonth, listArea, (sum) => total = sum);
+                renderCategoriesSummary(activeYear, selectedYearMonth, listArea, (sum) => total = sum);
             }
 
             totalDisplay.textContent = total.toFixed(1);
@@ -1523,7 +1616,7 @@
             document.getElementById('editTxId').value = '';
             document.getElementById('txAmount').value = '';
             document.getElementById('txNote').value = '';
-            document.getElementById('txDate').value = viewingYesterday ? getDateStr(-1) : getDateStr(0);
+            document.getElementById('txDate').value = viewingYesterday ? getDateStr(-1, activeYear) : getDateStr(0, activeYear);
             document.getElementById('addModal').classList.add('show');
             setTimeout(() => document.getElementById('txNote').focus(), 100);
         }
@@ -1550,7 +1643,7 @@
             const category = document.getElementById('txCategory').value;
             const amount = parseFloat(document.getElementById('txAmount').value);
             const note = document.getElementById('txNote').value.trim();
-            const chosenDate = document.getElementById('txDate').value || (viewingYesterday ? getDateStr(-1) : getDateStr(0));
+            const chosenDate = document.getElementById('txDate').value || (viewingYesterday ? getDateStr(-1, activeYear) : getDateStr(0, activeYear));
 
             if (!amount || amount <= 0) {
                 alert('يرجى إدخال مبلغ صحيح');

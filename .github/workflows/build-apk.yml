@@ -1,4 +1,4 @@
-name: APK
+name: Build APK
 
 on:
   push:
@@ -9,10 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -48,13 +48,12 @@ jobs:
               with open(strings_path, "w", encoding="utf-8") as f:
                   f.write(txt)
 
-          img = Image.new("RGBA", (1024, 1024), (101, 0, 68, 255))
+          img = Image.new("RGBA", (1024, 1024), (75, 143, 18, 255))
           draw = ImageDraw.Draw(img)
-          draw.ellipse([215, 115, 435, 335], fill=(21, 148, 71, 255), outline=(255, 255, 255, 255), width=16)
-          draw.rounded_rectangle([160, 320, 864, 845], radius=110, fill=(255, 255, 255, 255))
-          draw.rectangle([160, 445, 864, 485], fill=(101, 0, 68, 90))
-          draw.rounded_rectangle([610, 520, 820, 690], radius=55, fill=(21, 148, 71, 255))
-          draw.ellipse([685, 575, 745, 635], fill=(255, 255, 255, 255))
+          draw.rounded_rectangle([160, 280, 864, 820], radius=110, fill=(20, 20, 20, 255))
+          draw.rounded_rectangle([620, 470, 840, 630], radius=45, fill=(243, 176, 38, 255))
+          draw.ellipse([675, 520, 725, 580], fill=(20, 20, 20, 255))
+          draw.ellipse([230, 110, 430, 310], fill=(255, 255, 255, 255))
 
           for folder, px in {
               "mipmap-mdpi": 48,
@@ -72,7 +71,7 @@ jobs:
           cd android
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: alshami-masarefi-apk

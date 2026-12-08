@@ -1,25 +1,790 @@
-name: APK
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
-          mkdir -p www && cp index.html www/
-          printf '{"appId":"com.alshami.expenses","appName":"مصاريف الشامي","webDir":"www"}\n' > capacitor.config.json
-          npm init -y && npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap add android && npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشامي | مصاريفي</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #241d17;
+      --muted: #6c5e52;
+      --primary: #5c4028;
+      --primary-dark: #432e1c;
+      --accent: #2e6f40;
+      --danger: #b42318;
+      --border: #e3dbd2;
+      --soft: #efe9e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-row {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .lock-screen {
+      max-width: 420px;
+      margin: 60px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .income-text { color: var(--accent); }
+    .expense-text { color: var(--danger); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: #fee4e2;
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 8px;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>الشامي | مصاريفي</h1>
+      <button id="lockBtn" class="btn btn-soft btn-sm hidden" onclick="lockApp()">قفل التطبيق</button>
+    </div>
+  </header>
+
+  <div id="lockScreen" class="lock-screen hidden">
+    <h2>التطبيق مقفل</h2>
+    <p style="color: var(--muted); font-size: 0.9rem;">أدخل كلمة المرور لفتح سجل المصاريف</p>
+    <input type="password" id="unlockInput" placeholder="كلمة المرور" style="margin-bottom: 10px;" />
+    <button class="btn btn-primary" style="width: 100%;" onclick="unlockApp()">دخول</button>
+    <p id="lockError" style="color: var(--danger); font-size: 0.85rem; margin-top: 8px;"></p>
+  </div>
+
+  <main id="appContent" class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="transactions" onclick="switchTab('transactions')">العمليات</button>
+      <button class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">التحليلات</button>
+      <button class="tab-btn" data-tab="categories" onclick="switchTab('categories')">الفئات</button>
+      <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">النسخ والأمان</button>
+    </div>
+
+    <!-- تبويب العمليات -->
+    <section id="tab-transactions">
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">إجمالي الدخل</div>
+          <div id="totalIncome" class="stat-value income-text">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">إجمالي المصروفات</div>
+          <div id="totalExpense" class="stat-value expense-text">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">الصافي المتبقي</div>
+          <div id="netBalance" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="formTitle">إضافة عملية جديدة</h2>
+        <form id="txForm" onsubmit="saveTransaction(event)">
+          <input type="hidden" id="editId" />
+          <div class="form-grid">
+            <div>
+              <label for="txType">النوع</label>
+              <select id="txType" required>
+                <option value="expense">مصروف</option>
+                <option value="income">دخل</option>
+              </select>
+            </div>
+            <div>
+              <label for="txAmount">المبلغ</label>
+              <input type="number" id="txAmount" step="any" min="0.01" required placeholder="0.00" />
+            </div>
+            <div>
+              <label for="txCategory">الفئة</label>
+              <select id="txCategory" required></select>
+            </div>
+            <div>
+              <label for="txDate">التاريخ</label>
+              <input type="date" id="txDate" required />
+            </div>
+            <div>
+              <label for="txNote">ملاحظة</label>
+              <input type="text" id="txNote" placeholder="تفاصيل مختصرة..." />
+            </div>
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="submitBtn">حفظ العملية</button>
+            <button type="button" class="btn btn-soft hidden" id="cancelEditBtn" onclick="resetForm()">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>تصفية السجل</h2>
+        <div class="form-grid">
+          <div>
+            <label for="periodFilter">الفترة الزمنية</label>
+            <select id="periodFilter" onchange="renderAll()">
+              <option value="all">الكل</option>
+              <option value="day">اليوم المحدد</option>
+              <option value="month">الشهر المحدد</option>
+              <option value="year">السنة المحددة</option>
+            </select>
+          </div>
+          <div>
+            <label for="anchorDate">تاريخ المرجع</label>
+            <input type="date" id="anchorDate" onchange="renderAll()" />
+          </div>
+          <div>
+            <label for="typeFilter">نوع العملية</label>
+            <select id="typeFilter" onchange="renderAll()">
+              <option value="all">الكل</option>
+              <option value="expense">المصروفات فقط</option>
+              <option value="income">الدخل فقط</option>
+            </select>
+          </div>
+          <div>
+            <label for="categoryFilter">الفئة</label>
+            <select id="categoryFilter" onchange="renderAll()">
+              <option value="all">كل الفئات</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>سجل العمليات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>النوع</th>
+                <th>الفئة</th>
+                <th>المبلغ</th>
+                <th>الملاحظة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويب التحليلات -->
+    <section id="tab-analytics" class="hidden">
+      <div class="card">
+        <h2>توزيع المصروفات حسب الفئة</h2>
+        <div id="analyticsContainer"></div>
+      </div>
+    </section>
+
+    <!-- تبويب الفئات -->
+    <section id="tab-categories" class="hidden">
+      <div class="card">
+        <h2>إضافة فئة جديدة</h2>
+        <div class="form-grid">
+          <div>
+            <label for="newCategoryInput">اسم الفئة</label>
+            <input type="text" id="newCategoryInput" placeholder="مثال: مواصلات، مستلزمات..." />
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button type="button" class="btn btn-primary" onclick="addCategory()">إضافة الفئة</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>الفئات المتاحة</h2>
+        <div id="categoriesList" class="actions-row"></div>
+      </div>
+    </section>
+
+    <!-- تبويب النسخ والأمان -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h2>النسخ الاحتياطي واستعادة البيانات</h2>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" onclick="exportData()">تصدير نسخة JSON</button>
+          <label class="btn btn-soft" style="margin: 0;">
+            استيراد ملف JSON
+            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>حماية التطبيق بكلمة مرور</h2>
+        <div class="form-grid">
+          <div>
+            <label for="newPassInput">كلمة المرور (اتركها فارغة لإلغاء القفل)</label>
+            <input type="password" id="newPassInput" placeholder="أدخل كلمة مرور جديدة" />
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button type="button" class="btn btn-primary" onclick="savePassword()">حفظ إعداد كلمة المرور</button>
+          </div>
+        </div>
+        <p id="passStatus" style="color: var(--muted); font-size: 0.85rem; margin-top: 8px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "alshami_masarifi_v1";
+    const DEFAULT_CATEGORIES = ["طعام ومواد غذائية", "مواصلات", "فواتير وخدمات", "أسرة وأولاد", "صحة", "أخرى"];
+
+    function getTodayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+            password: parsed.password || ""
+          };
+        }
+      } catch (e) {}
+      return {
+        transactions: [],
+        categories: [...DEFAULT_CATEGORIES],
+        password: ""
+      };
+    }
+
+    let state = loadState();
+    let isLocked = Boolean(state.password);
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function checkLockScreen() {
+      const lockScreen = document.getElementById("lockScreen");
+      const appContent = document.getElementById("appContent");
+      const lockBtn = document.getElementById("lockBtn");
+      const passStatus = document.getElementById("passStatus");
+
+      passStatus.textContent = state.password ? "الحالة: القفل بكلمة مرور مفعّل." : "الحالة: القفل بكلمة مرور غير مفعّل.";
+
+      if (state.password && isLocked) {
+        lockScreen.classList.remove("hidden");
+        appContent.classList.add("hidden");
+        lockBtn.classList.add("hidden");
+      } else {
+        lockScreen.classList.add("hidden");
+        appContent.classList.remove("hidden");
+        lockBtn.classList.toggle("hidden", !state.password);
+      }
+    }
+
+    function unlockApp() {
+      const input = document.getElementById("unlockInput");
+      const err = document.getElementById("lockError");
+      if (input.value === state.password) {
+        isLocked = false;
+        input.value = "";
+        err.textContent = "";
+        checkLockScreen();
+      } else {
+        err.textContent = "كلمة المرور غير صحيحة.";
+      }
+    }
+
+    function lockApp() {
+      if (!state.password) return;
+      isLocked = true;
+      checkLockScreen();
+    }
+
+    function savePassword() {
+      const pass = document.getElementById("newPassInput").value.trim();
+      state.password = pass;
+      isLocked = false;
+      saveState();
+      document.getElementById("newPassInput").value = "";
+      checkLockScreen();
+      alert(pass ? "تم حفظ كلمة المرور." : "تم إلغاء كلمة المرور.");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("section[id^='tab-']").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      renderAll();
+    }
+
+    function populateCategories() {
+      const txCat = document.getElementById("txCategory");
+      const filterCat = document.getElementById("categoryFilter");
+      const currentTxVal = txCat.value;
+      const currentFilterVal = filterCat.value;
+
+      txCat.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      filterCat.innerHTML = `<option value="all">كل الفئات</option>` +
+        state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      if (state.categories.includes(currentTxVal)) txCat.value = currentTxVal;
+      if (currentFilterVal === "all" || state.categories.includes(currentFilterVal)) filterCat.value = currentFilterVal;
+
+      const listEl = document.getElementById("categoriesList");
+      listEl.innerHTML = state.categories.map(c => {
+        const isDefault = DEFAULT_CATEGORIES.includes(c);
+        return `
+          <span class="btn btn-soft btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+            ${escapeHtml(c)}
+            ${!isDefault ? `<button type="button" class="btn btn-danger btn-sm" style="padding: 1px 6px;" onclick="deleteCategory('${escapeJs(c)}')">×</button>` : ""}
+          </span>
+        `;
+      }).join("");
+    }
+
+    function addCategory() {
+      const input = document.getElementById("newCategoryInput");
+      const name = input.value.trim();
+      if (!name) return;
+      if (!state.categories.includes(name)) {
+        state.categories.push(name);
+        saveState();
+        populateCategories();
+      }
+      input.value = "";
+    }
+
+    function deleteCategory(name) {
+      state.categories = state.categories.filter(c => c !== name);
+      saveState();
+      populateCategories();
+      renderAll();
+    }
+
+    function saveTransaction(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const type = document.getElementById("txType").value;
+      const amount = parseFloat(document.getElementById("txAmount").value);
+      const category = document.getElementById("txCategory").value;
+      const date = document.getElementById("txDate").value;
+      const note = document.getElementById("txNote").value.trim();
+
+      if (isNaN(amount) || amount <= 0 || !date) return;
+
+      if (editId) {
+        const idx = state.transactions.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          state.transactions[idx] = { id: editId, type, amount, category, date, note };
+        }
+      } else {
+        state.transactions.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          type,
+          amount,
+          category,
+          date,
+          note
+        });
+      }
+
+      saveState();
+      resetForm();
+      renderAll();
+    }
+
+    function startEdit(id) {
+      const item = state.transactions.find(t => t.id === id);
+      if (!item) return;
+      switchTab("transactions");
+      document.getElementById("editId").value = item.id;
+      document.getElementById("txType").value = item.type;
+      document.getElementById("txAmount").value = item.amount;
+      document.getElementById("txCategory").value = item.category;
+      document.getElementById("txDate").value = item.date;
+      document.getElementById("txNote").value = item.note || "";
+      document.getElementById("formTitle").textContent = "تعديل العملية";
+      document.getElementById("submitBtn").textContent = "تحديث العملية";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+    }
+
+    function deleteTransaction(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("txAmount").value = "";
+      document.getElementById("txNote").value = "";
+      document.getElementById("txDate").value = getTodayStr();
+      document.getElementById("formTitle").textContent = "إضافة عملية جديدة";
+      document.getElementById("submitBtn").textContent = "حفظ العملية";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+    }
+
+    function getFilteredTransactions() {
+      const period = document.getElementById("periodFilter").value;
+      const anchor = document.getElementById("anchorDate").value || getTodayStr();
+      const typeFilter = document.getElementById("typeFilter").value;
+      const catFilter = document.getElementById("categoryFilter").value;
+
+      return state.transactions.filter(t => {
+        if (typeFilter !== "all" && t.type !== typeFilter) return false;
+        if (catFilter !== "all" && t.category !== catFilter) return false;
+
+        if (period === "day") return t.date === anchor;
+        if (period === "month") return t.date.slice(0, 7) === anchor.slice(0, 7);
+        if (period === "year") return t.date.slice(0, 4) === anchor.slice(0, 4);
+        return true;
+      });
+    }
+
+    function formatNum(num) {
+      return Number(num || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    function renderAll() {
+      const filtered = getFilteredTransactions();
+      let income = 0;
+      let expense = 0;
+
+      filtered.forEach(t => {
+        if (t.type === "income") income += Number(t.amount);
+        else expense += Number(t.amount);
+      });
+
+      const balance = income - expense;
+      document.getElementById("totalIncome").textContent = formatNum(income);
+      document.getElementById("totalExpense").textContent = formatNum(expense);
+      const balanceEl = document.getElementById("netBalance");
+      balanceEl.textContent = formatNum(balance);
+      balanceEl.className = "stat-value " + (balance >= 0 ? "income-text" : "expense-text");
+
+      const tbody = document.getElementById("txTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--muted);">لا توجد عمليات مطابقة للعرض.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(t => `
+          <tr>
+            <td>${escapeHtml(t.date)}</td>
+            <td class="${t.type === "income" ? "income-text" : "expense-text"}">${t.type === "income" ? "دخل" : "مصروف"}</td>
+            <td>${escapeHtml(t.category)}</td>
+            <td><strong>${formatNum(t.amount)}</strong></td>
+            <td>${escapeHtml(t.note || "-")}</td>
+            <td>
+              <button class="btn btn-soft btn-sm" onclick="startEdit('${escapeJs(t.id)}')">تعديل</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteTransaction('${escapeJs(t.id)}')">حذف</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      renderAnalytics(filtered);
+    }
+
+    function renderAnalytics(list) {
+      const container = document.getElementById("analyticsContainer");
+      const expensesOnly = list.filter(t => t.type === "expense");
+      const totalExp = expensesOnly.reduce((sum, t) => sum + Number(t.amount), 0);
+
+      if (!totalExp) {
+        container.innerHTML = `<p style="color: var(--muted);">لا توجد مصروفات مسجلة في الفترة المحددة لعرض التحليل.</p>`;
+        return;
+      }
+
+      const map = {};
+      expensesOnly.forEach(t => {
+        map[t.category] = (map[t.category] || 0) + Number(t.amount);
+      });
+
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      container.innerHTML = sorted.map(([cat, amt]) => {
+        const pct = ((amt / totalExp) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${escapeHtml(cat)}</span>
+              <span>${formatNum(amt)} (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `alshami-masarifi-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.transactions)) {
+            state = {
+              transactions: imported.transactions,
+              categories: Array.isArray(imported.categories) && imported.categories.length ? imported.categories : [...DEFAULT_CATEGORIES],
+              password: typeof imported.password === "string" ? imported.password : state.password
+            };
+            saveState();
+            populateCategories();
+            checkLockScreen();
+            renderAll();
+            alert("تم استيراد البيانات بنجاح.");
+          } else {
+            alert("ملف النسخة الاحتياطية غير صالح.");
+          }
+        } catch (err) {
+          alert("تعذر قراءة الملف.");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    document.getElementById("txDate").value = getTodayStr();
+    document.getElementById("anchorDate").value = getTodayStr();
+    populateCategories();
+    checkLockScreen();
+    renderAll();
+  </script>
+</body>
+</html>
